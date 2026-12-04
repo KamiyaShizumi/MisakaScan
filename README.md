@@ -21,6 +21,8 @@
 | [MISAKA Scan 0.8.2](release/0.8.2/README.md) | V550 仅提供平板反射扫描 |
 | [MISAKA Scan 0.8.3](release/0.8.3/README.md) | 五种原生保存格式、花卉顺序轮换及精简安装包 |
 | [MISAKA Scan 0.8.4](release/0.8.4/README.md) | 补全开屏 Digital ICE 标志并缩短启动等待 |
+| [MISAKA Scan 0.8.5](release/0.8.5/README.md) | 资源去重与 PNG 编码优化，已由 0.8.6 取代 |
+| [MISAKA Scan 0.8.6](release/0.8.6/README.md) | 修复启动时原生资源 DLL 无法加载 |
 | [开屏与头图素材](assets/branding-review/2026-11-20/README.md) | 0.8.3 收录的 11 套配套花卉 |
 | [docs/v550-connection-verification.md](docs/v550-connection-verification.md) | 0.3.0 安装后重新连接与 WIA、TWAIN 实机验证 |
 | [原始开屏图编辑包](.agent-work/output/original-epson-scan-splash/epson-scan-original-splash.zip) | 原始资源 110–115，每张提供原尺寸 BMP 和无损 PNG |
@@ -36,4 +38,4 @@
 
 仓库保存修改脚本、测试、获准采用的项目美术、版本说明及校验清单。构建需要使用本机留存的 Epson 原版安装包和 `assets/digital-ice-original-badge.bmp`。按上文 SHA-256 核对原版安装包，按目标版本说明执行构建。历史安装包、原厂组件、解包和验收输出保存在项目本机目录。
 
-最新版本见 [MISAKA Scan 0.8.5](release/0.8.5/README.md) 和 [发布自审计](docs/final-audit-0.8.5.md)。
+最新版本见 [MISAKA Scan 0.8.6](release/0.8.6/README.md)。

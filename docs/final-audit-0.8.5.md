@@ -1,5 +1,7 @@
 # MISAKA Scan 0.8.5 自审计
 
+**已由 0.8.6 取代。** 0.8.5 存在资源 DLL 原生加载失败的启动回归。请使用 [0.8.6](release-0.8.6.md)。
+
 ## 分辨率、显示与采集
 
 按 Apple HIG 的布局适配要求核对窗口缩放与内容边界，区分显示缩放和扫描输出的 DPI。保持现用位图尺寸和版式。开屏为 480 × 200，主页面头图为 380 × 48。以 Windows 加载的最终 DLL 回放验证六个开屏资源、Digital ICE、11 套成组轮换和五种保存格式。旧平板反射设置中的 600 DPI 通过原生恢复回放。PNG 以不同的水平与垂直分辨率验证，五种像素格式均保留像素和适用 ICC 配置。[Apple HIG 布局指南](https://developer.apple.com/design/human-interface-guidelines/layout)

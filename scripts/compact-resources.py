@@ -85,14 +85,14 @@ def compact(path):
     new_raw = align(len(packed), alignment)
     if new_raw >= raw_size:
         raise ValueError("No duplicate disk storage removed")
-    # Preserve every section RVA, relocation payload and the loader's image size.
+    # Keep the original .rsrc virtual extent adjacent to .reloc. The loader
+    # supplies zero-filled pages after the shorter data stored on disk.
     initialized, = unpack_from("<I", data, optional + 8)
     pack_into("<I", data, optional + 8, initialized - raw_size + new_raw)
     # UpdateResource left a stale certificate pointer in the already modified input.
     pack_into("<II", data, optional + 96 + 4 * 8, 0, 0)
     pack_into("<I", data, optional + 64, 0)  # Optional PE checksum of this edited DLL.
     pack_into("<I", data, resources + 4, len(packed))
-    pack_into("<I", data, section + 8, len(packed))
     pack_into("<I", data, section + 16, new_raw)
     pack_into("<I", data, reloc + 20, raw + new_raw)
     path.write_bytes(data[:raw] + packed + bytes(new_raw - len(packed)) + data[reloc_raw:])

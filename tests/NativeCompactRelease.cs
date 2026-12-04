@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -19,7 +20,9 @@ internal static class NativeCompactRelease
         "07-lotus", "08-poppy", "09-dahlia", "10-lily-of-the-valley", "11-cherry-blossom"
     };
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    [DllImport("kernel32.dll")]
+    private static extern uint SetErrorMode(uint mode);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
     private static extern IntPtr LoadLibraryExW(string path, IntPtr reserved, uint flags);
     [DllImport("kernel32.dll")]
     private static extern bool FreeLibrary(IntPtr library);
@@ -332,11 +335,18 @@ internal static class NativeCompactRelease
         Require((args.Length == 2 || startupFixes) && IntPtr.Size == 4,
             "Pass a staged es00eb directory and the approved review directory.");
         string application = Path.GetFullPath(args[0]);
-        IntPtr ui = LoadLibraryExW(Path.Combine(application, "Esui.dll"), IntPtr.Zero, 0x100 | 0x800);
-        IntPtr art = LoadLibraryExW(Path.Combine(application, "EsciRes.dll"), IntPtr.Zero, 0x2 | 0x20);
-        Require(ui != IntPtr.Zero && art != IntPtr.Zero, "Failed to open the staged native resources.");
+        const uint NativeSearch = 0x100 | 0x800; // DLL directory and System32.
+        SetErrorMode(1); // Report load failures in the test console.
+        IntPtr ui = IntPtr.Zero, art = IntPtr.Zero;
         try
         {
+            ui = LoadLibraryExW(Path.Combine(application, "Esui.dll"), IntPtr.Zero, NativeSearch);
+            if (ui == IntPtr.Zero)
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Native load of Esui.dll failed.");
+            art = LoadLibraryExW(Path.Combine(application, "EsciRes.dll"), IntPtr.Zero, NativeSearch);
+            if (art == IntPtr.Zero)
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Native load of EsciRes.dll failed.");
+            Console.WriteLine("Windows loaded Esui.dll and EsciRes.dll as native x86 modules.");
             VerifyStartupWait(ui, startupFixes);
             VerifyArt(ui, art, Path.GetFullPath(args[1]), startupFixes);
             VerifyFormats(ui, application);
@@ -347,6 +357,10 @@ internal static class NativeCompactRelease
             Console.Error.WriteLine(error.ToString());
             return 1;
         }
-        finally { FreeLibrary(art); FreeLibrary(ui); }
+        finally
+        {
+            if (art != IntPtr.Zero) FreeLibrary(art);
+            if (ui != IntPtr.Zero) FreeLibrary(ui);
+        }
     }
 }
