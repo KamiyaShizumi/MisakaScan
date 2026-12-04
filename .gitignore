@@ -1,0 +1,13 @@
+/.agent-work/
+/V550_EScan_3924_AM.exe
+/assets/digital-ice-original-badge.bmp
+/slides/
+/release/*/*
+!/release/*/README.md
+!/release/*/manifest.json
+__pycache__/
+*.pyc
+*.cab
+*.dll
+*.exe
+*.netmodule
