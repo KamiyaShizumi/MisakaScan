@@ -65,7 +65,7 @@ python -B .\scripts\preview-review.py --wia
 
 原生测试包给 `Esui.dll!0x10059f3f` 的行复制调用增加全幅预览控件失效请求。窗口的 `WM_DRAWITEM` 在原版窗口禁用且有效 24 位 DIB 仍在时显示行数据，缩略预览、普通完成后的绘制和无临时位图的情况走原入口。用最终 CAB 展开的 DLL 以 stdcall 重放首批像素及五种回退，随后通过窗口位置测试。应用进程中的消息循环时序和完整实机扫描仍待隔离运行。[绘制 REA 证据](../.agent-work/analysis/rea-v550-progressive-draw.json) [原生组件结果](../.agent-work/output/native-progressive-verification-r2/result.txt) [测试包清单](../.agent-work/output/Misaka-Scan-3.9.2.4-progressive-test-r2/manifest.json)
 
-0.5.0 原生全幅预览更新了 `0x10059f3f` 的回调。同一窗口线程收到新像素时调用 `UpdateWindow`，其他线程仍通过失效请求排队，避免跨线程等待。最终 CAB 的 x86 回放覆盖这两种情况、配置页三个按钮以及原有消息转发。Win32 对话框测试直接使用打包资源创建英、中简体和繁体配置页，并验证每个按钮的点击消息。右侧原生「普通／缩略图」页签行为保留，宿主机仍需复验首批图像的出现时机。[0.5.0 说明](../release/0.5.0/README.md)
+0.5.0 原生全幅预览更新了 `0x10059f3f` 的回调。同一窗口线程收到新像素时调用 `UpdateWindow`，其他线程仍通过失效请求排队，避免跨线程等待。最终 CAB 的 x86 回放覆盖这两种情况、配置页三个按钮以及原有消息转发。Win32 对话框测试直接使用打包资源创建英、中简体和繁体配置页，并验证每个按钮的点击消息。右侧原生「普通／缩略图」页签行为保留，宿主机仍需复验首批图像的出现时机。[0.5.0 说明](../releases/0.5.0/README.md)
 
 [窗口逆向证据](../.agent-work/analysis/rea-epson-scan-preview-window.json)、[预览事件和绘制证据](../.agent-work/analysis/rea-epson-scan-native-preview.json)、[TWAIN 分段桥接证据](../.agent-work/analysis/rea-epson-scan-native-bands.json)和 [TWAIN 数据源分派证据](../.agent-work/analysis/rea-epson-scan-image-transfer.json)。整体状态见 [改进需求](epson-scan-requirements.md)。
 
@@ -95,7 +95,7 @@ Extra-Exposure 队列也通过原生 TWAIN 采集了两个 2400 DPI 反射块并
 
 磁盘缓存路径以 16 个合成块验证了 13,500 × 12,600、约 1.70 亿像素的连续 BigTIFF。341 个条带全部读回，哈希一致，写入完成后清除临时缓存。测试用色块验证了覆盖、写入及清理，拼接耗时不作为真实原稿速度指标。[磁盘缓存大图测试](../.agent-work/output/extra-exposure-grid-v550/disk-cache-large-validation.json)
 
-0.2.0 的原生预览窗口系统菜单可启动随包采集面板。面板从实机全幅预览选区规划网格，支持输出 DPI、重叠和融合方式，按完成块数更新进度。逐块设置支持更改各块的物理选区和采集 DPI。继续任务时可指定重扫、输入手动偏移，或允许低纹理块按扫描台坐标拼接。菜单分发、面板、逐块设置、计划及取消均已验证，完整应用安装及设备释放时序仍待隔离运行。[版本说明](../release/0.2.0/README.md) [Apple HIG Menus](https://developer.apple.com/design/human-interface-guidelines/menus) [Apple HIG Progress Indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators)
+0.2.0 的原生预览窗口系统菜单可启动随包采集面板。面板从实机全幅预览选区规划网格，支持输出 DPI、重叠和融合方式，按完成块数更新进度。逐块设置支持更改各块的物理选区和采集 DPI。继续任务时可指定重扫、输入手动偏移，或允许低纹理块按扫描台坐标拼接。菜单分发、面板、逐块设置、计划及取消均已验证，完整应用安装及设备释放时序仍待隔离运行。[版本说明](../releases/0.2.0/README.md) [Apple HIG Menus](https://developer.apple.com/design/human-interface-guidelines/menus) [Apple HIG Progress Indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators)
 
 ```powershell
 python -B .\scripts\extra_exposure.py .agent-work/output/extra-exposure-grid-v550/capture-plan.json .agent-work/output/extra-exposure-grid-v550 --reuse-only --output another.tif

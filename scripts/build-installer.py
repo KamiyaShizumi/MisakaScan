@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-RELEASES = PROJECT / "release"
+RELEASES = PROJECT / "releases"
 BUILDS = PROJECT / ".agent-work" / "output"
 ICON = PROJECT / "assets" / "misaka-scan-setup-icon.png"
 VERIFY = runpy.run_path(str(Path(__file__).with_name("publish-release.py")))["checked_manifest"]

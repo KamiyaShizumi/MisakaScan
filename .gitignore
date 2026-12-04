@@ -2,9 +2,9 @@
 /V550_EScan_3924_AM.exe
 /assets/digital-ice-original-badge.bmp
 /slides/
-/release/*/*
-!/release/*/README.md
-!/release/*/manifest.json
+/releases/*/*
+!/releases/*/README.md
+!/releases/*/manifest.json
 __pycache__/
 *.pyc
 *.cab

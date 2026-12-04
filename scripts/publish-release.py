@@ -1,4 +1,4 @@
-"""Publish a verified Misaka Scan build to release/<version> without overwrite."""
+"""Publish a verified Misaka Scan build to releases/<version> without overwrite."""
 
 import argparse
 from hashlib import sha256
@@ -38,7 +38,7 @@ def publish(version, build_name, notes):
     if not re.fullmatch(r"Misaka-Scan-[A-Za-z0-9.-]+", build_name):
         raise ValueError("Choose a named project build.")
     build = PROJECT / ".agent-work" / "output" / build_name
-    release = PROJECT / "release"
+    release = PROJECT / "releases"
     target = release / version
     if build.resolve() != build or release.resolve() != release or notes.resolve().parent != PROJECT / "docs":
         raise ValueError("Use project-local build, release, and version notes paths.")

@@ -6,16 +6,16 @@
 
 ## 已生成的修改
 
-[Misaka Scan 0.3.0](../release/0.3.0/README.md) 以一个 `Setup.exe` 交付。运行 `python -B .\scripts\build-installer.py` 可从 0.2.0 重建。安装器用内置原厂安装器部署软件和原厂签名驱动，校验 `Escndv.exe`、`Esui.dll` 和 `Eptif.dll` 后再部署扫描组件。由 EXE 自动解出的 2381 个文件全部与预期 SHA-256 相符。[安装包清单](../release/0.3.0/manifest.json)
+[Misaka Scan 0.3.0](../releases/0.3.0/README.md) 以一个 `Setup.exe` 交付。运行 `python -B .\scripts\build-installer.py` 可从 0.2.0 重建。安装器用内置原厂安装器部署软件和原厂签名驱动，校验 `Escndv.exe`、`Esui.dll` 和 `Eptif.dll` 后再部署扫描组件。由 EXE 自动解出的 2381 个文件全部与预期 SHA-256 相符。[安装包清单](../releases/0.3.0/manifest.json)
 
-[Misaka Scan 0.2.0](../release/0.2.0/README.md) 在原生预览窗口的系统菜单增加 Extra-Exposure 和扩展单次扫描入口。随包的私有运行时和 x86/x64 采集组件放在 `MisakaScanTools`。测试用原生 DLL 回放 `WM_INITDIALOG`、两个 `WM_SYSCOMMAND`、普通关闭命令及逐行绘制。私有运行时在隔离设置中创建了面板，两个随包进程均成功枚举本机 V550。从 `release/0.2.0` 运行其私有运行时及 TWAIN 组件，实机 300 DPI 小区扫描生成 BigTIFF 并逐像素读回。[原生测试结果](../.agent-work/output/native-scan-menu-verification/result.txt) [发布件实机记录](../.agent-work/output/release-0.2.0-live-verification.json)
+[Misaka Scan 0.2.0](../releases/0.2.0/README.md) 在原生预览窗口的系统菜单增加 Extra-Exposure 和扩展单次扫描入口。随包的私有运行时和 x86/x64 采集组件放在 `MisakaScanTools`。测试用原生 DLL 回放 `WM_INITDIALOG`、两个 `WM_SYSCOMMAND`、普通关闭命令及逐行绘制。私有运行时在隔离设置中创建了面板，两个随包进程均成功枚举本机 V550。从 `releases/0.2.0` 运行其私有运行时及 TWAIN 组件，实机 300 DPI 小区扫描生成 BigTIFF 并逐像素读回。[原生测试结果](../.agent-work/output/native-scan-menu-verification/result.txt) [发布件实机记录](../.agent-work/output/release-0.2.0-live-verification.json)
 
 ```powershell
 python -B .\scripts\build-epson-scan.py --output-name Misaka-Scan-3.9.2.4-scan-menu-r2 --scan-tools
 python -B .\scripts\publish-release.py 0.2.0 Misaka-Scan-3.9.2.4-scan-menu-r2 docs/release-0.2.0.md
 ```
 
-[Misaka Scan 0.1.0](../release/0.1.0/README.md) 已版本化。构建与发布可分别运行以下命令，发布脚本会复核源构建和复制后的文件校验清单。
+[Misaka Scan 0.1.0](../releases/0.1.0/README.md) 已版本化。构建与发布可分别运行以下命令，发布脚本会复核源构建和复制后的文件校验清单。
 
 ```powershell
 python -B .\scripts\build-epson-scan.py --output-name Misaka-Scan-3.9.2.4-progressive-test-r2
@@ -80,7 +80,7 @@ python -B .\scripts\build-epson-scan.py --basic --native-png --reflective-only -
 python -B .\scripts\build-installer.py 0.8.2 Misaka-Scan-3.9.2.4-reflective-082
 ```
 
-已用 Windows 创建默认、阿拉伯语、美国英语和简体中文四套原稿区对话框。原地升级、重复升级和失败回退使用 0.8.1 项目内副本验证。通过 x86 来源回放、旧设置回放、五种原生 PNG 像素格式回放，以及用既有 V550 反射样本做的 PNG 像素一致性检查。当次独立实机采集返回取消，完整应用的预览和点击「扫描」仍待实机验收。[版本说明](release-0.8.2.md) [安装包清单](../release/0.8.2/manifest.json)
+已用 Windows 创建默认、阿拉伯语、美国英语和简体中文四套原稿区对话框。原地升级、重复升级和失败回退使用 0.8.1 项目内副本验证。通过 x86 来源回放、旧设置回放、五种原生 PNG 像素格式回放，以及用既有 V550 反射样本做的 PNG 像素一致性检查。当次独立实机采集返回取消，完整应用的预览和点击「扫描」仍待实机验收。[版本说明](release-0.8.2.md) [安装包清单](../releases/0.8.2/manifest.json)
 
 ### 0.8.3 保存格式、花卉与安装包
 
