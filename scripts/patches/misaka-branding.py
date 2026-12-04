@@ -12,7 +12,7 @@ import struct
 from PIL import Image
 
 
-RESOURCES = runpy.run_path(str(Path(__file__).with_name("build-preview-menu.py")))
+RESOURCES = runpy.run_path(str(Path(__file__).resolve().parents[1] / "build-preview-menu.py"))
 ASSET = RESOURCES["PROJECT"] / "assets" / "misaka-scan-splash-2026.png"
 HEADER_ASSET = RESOURCES["PROJECT"] / "assets" / "misaka-scan-header-generated.png"
 HEADER_ID = 100

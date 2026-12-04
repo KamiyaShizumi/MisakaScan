@@ -26,7 +26,7 @@ SPLASH_BOX = (2, 39, 162, 166)
 HEADER_BOX = (0, 0, 50, 40)
 ICE_BADGES = {110: 112, 113: 115}
 ICE_BADGE_BOX = (401, 116, 468, 178)
-REVIEW = Path(__file__).resolve().parents[1] / "assets/branding-review/2026-11-20"
+REVIEW = Path(__file__).resolve().parents[2] / "assets/branding-review/2026-11-20"
 
 
 def read_bitmap(folder, name, size):

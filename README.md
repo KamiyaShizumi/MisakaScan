@@ -81,10 +81,12 @@ Get-FileHash -LiteralPath .\MISAKA-Scan-0.8.6-Setup.exe -Algorithm SHA256
 | 入口 | 内容 |
 | --- | --- |
 | [**Antigravity 交接**](docs/HANDOFF.md) | 基准提交、本机输入、验收证据和接手范围 |
+| [项目目录](docs/README.md) | 源码、内部补丁、研究及归档的位置 |
 | [构建与修改记录](docs/epson-scan-customization.md) | 构建参数、版本差异和二进制修改依据 |
+| [V550 传输审计](docs/engineering/v550-transfer-audit.md) | 行带性能对照、故障回放和实机测试 |
 | [需求与验收](docs/epson-scan-requirements.md) | 功能需求、已验证行为和待核验项 |
-| [逆向记录](docs/reverse-engineering.md) | Epson 驱动、TWAIN 数据源与应用组件 |
-| [预览实测](docs/preview-review.md) / [大图采集](docs/x64-large-scan.md) | 预览、选区、分辨率和扩展采集试验 |
+| [逆向记录](docs/research/reverse-engineering.md) | Epson 驱动、TWAIN 数据源与应用组件 |
+| [预览实测](docs/research/preview-review.md) / [大图采集](docs/research/x64-large-scan.md) | 预览、选区、分辨率和扩展采集试验 |
 | [版本清单](releases/) / [GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases) | 版本说明、校验清单和历史安装包 |
 
 ### 重建 v0.8.6
@@ -101,4 +103,4 @@ python -B scripts/build-installer.py 0.8.6 Misaka-Scan-3.9.2.4-compact-086
 
 ---
 
-MISAKA Scan 的修改与打包由 **MisakaChey** 维护。原始扫描组件及其许可随 Epson 安装包保留。
+MISAKA Scan 的修改与打包由 **MisakaChey** 维护。KamiyaShizumi 有权授权的原创修改按 MIT 许可。Epson 及其他第三方组件保留各自版权与许可。 [LICENSE](LICENSE) [NOTICE](NOTICE.md)

@@ -4,7 +4,7 @@
 
 ## 接手入口
 
-- 项目路径为 `firmware.program/scanner.epson.perfection.v550.photo`。在项目自己的 Git 仓库查看 `main`，以交接时的远端提交为起点。硬件目标为 Epson Perfection V550 Photo，USB `04B8:013B`。[私有 GitHub 仓库](https://github.com/KamiyaShizumi/MisakaScan)
+- 项目路径为 `firmware.program/scanner.epson.perfection.v550.photo`。从本机 `chore/local-audit` 分支接手。本地 README 美化基线为 `09e1336`，远端发布归档基线为 `255e548`。硬件目标为 Epson Perfection V550 Photo，USB `04B8:013B`。[私有 GitHub 仓库](https://github.com/KamiyaShizumi/MisakaScan)
 - 当前功能版本为 0.8.6，源代码版本标签指向 `b0fda97`。目录迁移提交 `255e548` 将 `release/` 改为 `releases/`。Git 历史从 0.8.5 导入，早期版本标签指向归档提交。历史构建以各版附件与校验清单为准。
 - 发布资料位于 `releases/<版本>/`。私有仓库已核对 17 个 Releases、51 个附件的大小和 SHA-256，最新版本为 `v0.8.6`。本机发布回执位于 `.agent-work/github-releases-20261205/github-receipt.json`。0.1.0 和 0.2.0 的目录式安装内容打为 ZIP，其余版本保留现有安装 EXE。0.8.5 有已知的启动回归，当前推荐 0.8.6。[GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)
 
@@ -18,6 +18,12 @@
 两个文件保存在现有本机项目中，接手时可从同一工作区读取。换设备时先校验摘要，再按同样的相对路径放置。使用 Windows 上的 Python 3.13.3、Pillow 13.0.0、.NET Framework 4.x 编译工具与系统 Expand、MakeCab。Setup 为 x64，Epson 应用与原生回归夹具为 x86。[重建命令](../README.md#重建-v086)
 
 本轮采用中央开发指引 2.1.0、Git 规范 2.0.0、交接规范 2.1.0 和共同美术规范 4.2.1。README 使用既有安装图标及已批准花卉素材。构建中间产物、设备样本和本机验收日志均保存在当前项目的 `.agent-work/`。
+
+## 本轮本地变更
+
+- MIT 仅覆盖权利范围清单所列的原创修改。Epson 原件、第三方运行时及待核实素材按各自声明保留。[版权与来源](../NOTICE.md)
+- 内部补丁移至 `scripts/patches/`，研究资料移至 `docs/research/`，原命令与历史文档入口继续可用。[目录索引](README.md)
+- TWAIN 行带写入、首条行带失败恢复与 TIFF 取消超时已完成本地修正。300 和 600 DPI 实机前后对照与模拟故障结果见[传输审计](engineering/v550-transfer-audit.md)。
 
 ## 证据与继续工作
 

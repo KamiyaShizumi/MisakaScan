@@ -19,12 +19,13 @@ PACKAGE_SHA256 = "63c54d7cc16ea62b159b35c807332c99d93914ce4d6ee6ea394812ffd42cb2
 OUTPUT_ROOT = PROJECT / ".agent-work" / "output"
 OUTPUT = OUTPUT_ROOT / "Misaka-Scan-3.9.2.4-preview-test"
 MENU = OUTPUT_ROOT / "preview-resources"
-BRAND = runpy.run_path(str(Path(__file__).with_name("misaka-branding.py")))
-TIFF = runpy.run_path(str(Path(__file__).with_name("tiff-compression.py")))
-WINDOW = runpy.run_path(str(Path(__file__).with_name("preview-window.py")))
-REFLECTIVE = runpy.run_path(str(Path(__file__).with_name("reflective-only.py")))
-COMPACT = runpy.run_path(str(Path(__file__).with_name("compact-ui.py")))
-FLOWERS = runpy.run_path(str(Path(__file__).with_name("flower-art.py")))
+PATCHES = Path(__file__).resolve().parent / "patches"
+BRAND = runpy.run_path(str(PATCHES / "misaka-branding.py"))
+TIFF = runpy.run_path(str(PATCHES / "tiff-compression.py"))
+WINDOW = runpy.run_path(str(PATCHES / "preview-window.py"))
+REFLECTIVE = runpy.run_path(str(PATCHES / "reflective-only.py"))
+COMPACT = runpy.run_path(str(PATCHES / "compact-ui.py"))
+FLOWERS = runpy.run_path(str(PATCHES / "flower-art.py"))
 SCAN_TOOLS = Path(__file__).with_name("bundle-scan-tools.py")
 PNG_PLUGIN = Path(__file__).with_name("build-png-plugin.py")
 VARIANTS = {
@@ -201,7 +202,7 @@ def edit_core(source, original_hashes, include_scan_tools=False, basic=False, re
         if name == "EsciRes.dll" and compact:
             FLOWERS["patch_resources"](target, BRAND, restore_ice=startup_fixes)
             if compact_resources:
-                runpy.run_path(str(Path(__file__).with_name("compact-resources.py")))["compact"](target)
+                runpy.run_path(str(PATCHES / "compact-resources.py"))["compact"](target)
         if name == "Esui.dll":
             if basic:
                 source_patch = REFLECTIVE["patch_code"] if reflective_only else None

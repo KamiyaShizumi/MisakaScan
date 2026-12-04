@@ -120,7 +120,7 @@ internal sealed partial class TwainV550
             Marshal.WriteIntPtr(ui, 4, parent.Handle);
             Require(UserInterface, 0x502, ui, "Start one headless TWAIN scan");
             enabled = true;
-            WaitForImage();
+            WaitForImage(TimeSpan.FromSeconds(90));
             pending = true;
             Require(ImageInfo, Get, data, "Read captured image geometry", 2);
             int width = Marshal.ReadInt32(data, 8), height = Marshal.ReadInt32(data, 12);
@@ -180,7 +180,7 @@ internal sealed partial class TwainV550
         }
     }
 
-    private void WaitForImage()
+    private void WaitForImage(TimeSpan timeout)
     {
         var msg = Marshal.AllocHGlobal(32);
         var ev = Marshal.AllocHGlobal(6);
@@ -188,7 +188,7 @@ internal sealed partial class TwainV550
         try
         {
             Marshal.WriteIntPtr(ev, msg);
-            while (timer.Elapsed < TimeSpan.FromSeconds(90))
+            while (timer.Elapsed < timeout)
             {
                 if (cancelRequested) throw new OperationCanceledException();
                 if (!PeekMessageW(msg, IntPtr.Zero, 0, 0, 1))
@@ -234,11 +234,16 @@ internal sealed partial class TwainV550
                 Marshal.WriteInt32(data, 26, 9); // Application owns a pointer to the buffer.
                 Marshal.WriteInt32(data, 30, capacity);
                 Marshal.WriteIntPtr(data, 34, buffer);
-                inTransfer = true;
                 ushort rc = Call(MemoryTransfer, Get, data, 2);
-                if (rc == Cancel) throw new OperationCanceledException();
+                if (rc == Cancel)
+                {
+                    inTransfer = true;
+                    throw new OperationCanceledException();
+                }
                 if (rc != Success && rc != TransferDone)
                     throw new IOException("Read TWAIN lines: TWRC=" + rc + " TWCC=" + Condition());
+                // A failed first transfer leaves the source in state 6.
+                inTransfer = true;
                 int rowBytes = Marshal.ReadInt32(data, 2), columns = Marshal.ReadInt32(data, 6);
                 int rows = Marshal.ReadInt32(data, 10), rowOffset = Marshal.ReadInt32(data, 18);
                 int bytes = Marshal.ReadInt32(data, 22);
@@ -249,7 +254,11 @@ internal sealed partial class TwainV550
                     throw new InvalidDataException("Unexpected TWAIN strip geometry: row " + rowOffset +
                         ", rows " + rows + ", columns " + columns + ", row bytes " + rowBytes + ", bytes " + bytes);
                 Marshal.Copy(buffer, chunk, 0, bytes);
-                for (int row = 0; row < rows; row++) writer.Write(chunk, row * rowBytes, stride);
+                if (rowBytes == stride)
+                    writer.Write(chunk, 0, bytes);
+                else
+                    for (int row = 0; row < rows; row++)
+                        writer.Write(chunk, row * rowBytes, stride);
                 nextRow += rows;
                 if (rc != TransferDone) continue;
                 if (nextRow != height) throw new EndOfStreamException("TWAIN image ended before its final row.");

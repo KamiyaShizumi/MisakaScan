@@ -137,6 +137,18 @@ def drain_errors(stream, tail):
         tail[:] = (tail + chunk)[-8192:]
 
 
+CANCEL_GRACE_SECONDS = 10
+
+
+def stop_capture(child):
+    child.stdin.close()  # EOF requests cancellation and lets TWAIN release the device.
+    try:
+        child.wait(timeout=CANCEL_GRACE_SECONDS)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.wait()
+
+
 def publish_scan(destination, geometry, *, compress, big, icc=b"", cancel=None):
     root = ROOT.resolve(strict=True)
     folder = destination.parent.resolve(strict=True)
@@ -160,7 +172,7 @@ def publish_scan(destination, geometry, *, compress, big, icc=b"", cancel=None):
             def request_cancel():
                 while not done.wait(.1):
                     if cancel.is_set():
-                        child.stdin.close()
+                        stop_capture(child)
                         break
 
             watcher = Thread(target=request_cancel, daemon=True) if cancel is not None else None
@@ -172,9 +184,8 @@ def publish_scan(destination, geometry, *, compress, big, icc=b"", cancel=None):
                 if child.wait() != 0:
                     raise RuntimeError("TWAIN did not close the capture successfully.")
             except (Exception, KeyboardInterrupt) as error:
-                child.stdin.close()  # EOF requests cancellation.
                 child.stdout.close()
-                child.wait()
+                stop_capture(child)
                 reader.join()
                 if cancel is not None and cancel.is_set():
                     raise InterruptedError("Scan canceled.") from error
