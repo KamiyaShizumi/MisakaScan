@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square" alt="Platform Windows">
   <img src="https://img.shields.io/badge/Scanner-Epson%20V550%20Photo-2B579A?style=flat-square" alt="Scanner Epson V550 Photo">
   <img src="https://img.shields.io/badge/Formats-TIFF%20%7C%20BMP%20%7C%20PNG%20%7C%20JPEG%20%7C%20PDF-0F766E?style=flat-square" alt="Formats TIFF BMP PNG JPEG PDF">
-  <a href="NOTICE.md">
+  <a href="NOTICE.en.md">
     <img src="https://img.shields.io/badge/License-Scoped%20MIT-4B5563?style=flat-square" alt="MIT license scope in NOTICE">
   </a>
 </p>
@@ -115,4 +115,4 @@ python -B -m unittest discover -s tests -p "test_*.py"
 
 ## License and credits
 
-**MisakaChey** maintains MISAKA Scan. The [MIT License](LICENSE) covers the original work that KamiyaShizumi is authorized to license, as listed in [NOTICE.md](NOTICE.md). Seiko Epson Corporation owns the copyright to all original Epson components. Third-party materials retain their own copyright and license terms. Public redistribution of the original Epson components, packages containing them, and materials whose redistribution rights are unverified is discouraged.
+**MisakaChey** maintains MISAKA Scan. The [MIT License](LICENSE) covers the original work that KamiyaShizumi is authorized to license, as listed in [NOTICE.en.md](NOTICE.en.md). Seiko Epson Corporation owns the copyright to all original Epson components. Third-party materials retain their own copyright and license terms. Public redistribution of the original Epson components, packages containing them, and materials whose redistribution rights are unverified is discouraged.

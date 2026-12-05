@@ -1,5 +1,7 @@
 # 版权与第三方声明
 
+**简体中文** / [English](NOTICE.en.md)
+
 ## KamiyaShizumi 的原创修改
 
 Copyright (c) 2026 KamiyaShizumi
