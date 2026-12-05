@@ -115,4 +115,4 @@ python -B -m unittest discover -s tests -p "test_*.py"
 
 ## 许可与致谢
 
-MISAKA Scan 由 **MisakaChey** 维护。[MIT License](LICENSE) 适用于 [NOTICE.md](NOTICE.md) 所列 KamiyaShizumi 有权授权的原创内容。Epson 及其他第三方材料各自保留原有版权与许可。
+MISAKA Scan 由 **KamiyaShizumi (aka MisakaChey)** 维护。[MIT License](LICENSE) 适用于 [NOTICE.md](NOTICE.md) 所列 KamiyaShizumi 有权授权的原创内容。Epson 及其他第三方材料各自保留原有版权与许可。

@@ -22,6 +22,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 RELEASES = PROJECT / "releases"
 BUILDS = PROJECT / ".agent-work" / "output"
 ICON = PROJECT / "assets" / "misaka-scan-setup-icon.png"
+MAINTAINER = "KamiyaShizumi (aka MisakaChey)"
 VERIFY = runpy.run_path(str(Path(__file__).with_name("publish-release.py")))["checked_manifest"]
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 CORE_PATHS = {"escndv.exe": "", "esui.dll": "es00eb/", "escires.dll": "es00eb/"}
@@ -190,9 +191,10 @@ def build(version, source):
             "using System.Reflection;\n"
             '[assembly: AssemblyTitle("MISAKA Scan Setup")]\n'
             '[assembly: AssemblyProduct("MISAKA Scan")]\n'
-            '[assembly: AssemblyCompany("MisakaChey")]\n'
+            f'[assembly: AssemblyCompany("{MAINTAINER}")]\n'
             '[assembly: AssemblyDescription("MISAKA Scan installer for Epson Perfection V550 Photo")]\n'
-            '[assembly: AssemblyCopyright("Packaging edited 2026 by MisakaChey. Original scanner components by Seiko Epson Corporation.")]\n'
+            f'[assembly: AssemblyCopyright("Packaging edited 2026 by {MAINTAINER}. '
+            'Original scanner components by Seiko Epson Corporation.")]\n'
             f'[assembly: AssemblyVersion("{version}.0")]\n'
             f'[assembly: AssemblyFileVersion("{version}.0")]\n'
             f'[assembly: AssemblyInformationalVersion("{version}")]\n',

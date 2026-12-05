@@ -115,4 +115,4 @@ python -B -m unittest discover -s tests -p "test_*.py"
 
 ## License and credits
 
-**MisakaChey** maintains MISAKA Scan. The [MIT License](LICENSE) covers the original work that KamiyaShizumi is authorized to license, as listed in [NOTICE.en.md](NOTICE.en.md). Seiko Epson Corporation owns the copyright to all original Epson components. Third-party materials retain their own copyright and license terms. Public redistribution of the original Epson components, packages containing them, and materials whose redistribution rights are unverified is discouraged.
+MISAKA Scan is maintained by **KamiyaShizumi (aka MisakaChey)**. The [MIT License](LICENSE) covers the original work that KamiyaShizumi is authorized to license, as listed in [NOTICE.en.md](NOTICE.en.md). Seiko Epson Corporation owns the copyright to all original Epson components. Third-party materials retain their own copyright and license terms. Public redistribution of the original Epson components, packages containing them, and materials whose redistribution rights are unverified is discouraged.

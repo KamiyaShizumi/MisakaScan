@@ -6,7 +6,7 @@
 
 Copyright (c) 2026 KamiyaShizumi
 
-KamiyaShizumi 仅对本人有权授权的原创修改、改进及相应文档主张著作权。以下范围适用 [MIT License](LICENSE)。历史版本中已有的署名和版权声明继续保留。
+项目维护者 KamiyaShizumi (aka MisakaChey) 仅对本人有权授权的原创修改、改进及相应文档主张著作权。以下范围适用 [MIT License](LICENSE)。历史版本中已有的署名和版权声明继续保留。
 
 | 源码位置 | MIT 适用范围 |
 | --- | --- |

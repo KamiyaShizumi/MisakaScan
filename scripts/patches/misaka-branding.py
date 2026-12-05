@@ -35,7 +35,8 @@ def ordinal(value):
 
 
 def branded_text(value):
-    value = re.sub(r"\bSEIKO EPSON(?:\s+(?:CORPORATION|CORP\.))?", "MisakaChey", value, flags=re.I)
+    value = re.sub(r"\bSEIKO EPSON(?:\s+(?:CORPORATION|CORP\.))?",
+                   "KamiyaShizumi (aka MisakaChey)", value, flags=re.I)
     value = re.sub(r"\b(?:EPSON|MISAKA) Scan(?!ner)", "MISAKA Scan", value, flags=re.I)
     return value
 
@@ -148,7 +149,7 @@ def rewrite_version(data):
         payload_start = (head + 3) & ~3
         count = value_length * (2 if kind else 1)
         value = data[payload_start:payload_start + count]
-        if name in {"CompanyName", "FileDescription", "ProductName", "LegalCopyright"} and kind == 1:
+        if name in {"CompanyName", "FileDescription", "ProductName"} and kind == 1:
             value = branded_text(value.decode("utf-16le")).encode("utf-16le")
         result = bytearray(data[offset:payload_start])
         result.extend(value)

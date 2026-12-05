@@ -6,7 +6,7 @@
 
 Copyright (c) 2026 KamiyaShizumi
 
-KamiyaShizumi claims copyright only in the original modifications, improvements, and accompanying documentation they are authorized to license. The [MIT License](LICENSE) applies to the work described below. Existing credits and copyright notices from earlier versions remain in effect.
+Project maintainer KamiyaShizumi (aka MisakaChey) claims copyright only in the original modifications, improvements, and accompanying documentation they are authorized to license. The [MIT License](LICENSE) applies to the work described below. Existing credits and copyright notices from earlier versions remain in effect.
 
 | Source location | MIT license scope |
 | --- | --- |
