@@ -5,8 +5,10 @@
 ## 接手入口
 
 - 项目路径为 `firmware.program/scanner.epson.perfection.v550.photo`。`main` 分支已整合 `chore/local-audit`（`add0782`）、README 美化更新及 GitHub 仓库界面配置，并与 `origin/main` 保持同步。硬件目标为 Epson Perfection V550 Photo，USB `04B8:013B`。[私有 GitHub 仓库](https://github.com/KamiyaShizumi/MisakaScan)
-- 当前功能版本为 0.8.6，源代码版本标签指向 `b0fda97`。目录迁移提交 `255e548` 将 `release/` 改为 `releases/`。Git 历史从 0.8.5 导入，早期版本标签指向归档提交。历史构建以各版附件与校验清单为准。
-- 发布资料位于 `releases/<版本>/`。私有仓库已核对 17 个 Releases、51 个附件的大小和 SHA-256，最新版本为 `v0.8.6`。本机发布回执位于 `.agent-work/github-releases-20261205/github-receipt.json`。0.1.0 和 0.2.0 的目录式安装内容打为 ZIP，其余版本保留现有安装 EXE。0.8.5 有已知的启动回归，当前推荐 0.8.6。[GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)
+- 当前稳定桌面安装版为 0.8.6，源代码版本标签指向 `b0fda97`。目录迁移提交 `255e548` 将 `release/` 改为 `releases/`。Git 历史从 0.8.5 导入，早期版本标签指向归档提交。历史构建以各版附件与校验清单为准。
+- 发布资料位于 `releases/<版本>/`。此前 17 个归档 Releases 的 51 个附件已通过大小和 SHA-256 核对，稳定安装版为 `v0.8.6`。本机发布回执位于 `.agent-work/github-releases-20261205/github-receipt.json`。0.1.0 和 0.2.0 的目录式安装内容打为 ZIP，其余版本保留现有安装 EXE。0.8.5 有已知的启动回归，当前推荐 0.8.6。[GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)
+
+独立 TWAIN/TIFF 优化按 `v0.8.7-preview.1` 发布。预览 ZIP 解压后在本机 V550 扫描并回读 300 DPI、150 × 150 的 24 位 TIFF，像素摘要一致。[预览包使用说明](../releases/0.8.7-preview.1/README.md)
 
 ## 本机构建输入
 
@@ -30,4 +32,4 @@
 - 0.8.6 已在本机从 0.8.5 原地升级，11 个文件校验一致，用户现场确认启动。原生 DLL 加载回归和 PNG 像素、分辨率、ICC 回放均通过。[0.8.6 发布验收](../releases/0.8.6/README.md)
 - 300 和 600 DPI 的 V550 反射样本已通过独立 TWAIN 采集，并送入当时安装的 PNG 编码器验证。完整界面的多档 Windows 显示缩放与长时间扫描仍可继续实机验收。[实机与组件测试记录](final-audit-0.8.5.md)
 - 重新构建后，先运行 `python -B -m unittest discover -s tests -p "test_*.py"`，再用 x86 编译并运行 `tests/NativeCompactRelease.cs`。原生测试以从最终 CAB 取得的 DLL 为输入，用 Windows 原生加载方式验证 `Esui.dll` 和 `EsciRes.dll`，覆盖花卉轮换、开屏标志和保存格式。
-- 若扩展到其他 Epson 机型，先核对该机型原厂安装包、TWAIN 数据源、设备标识和 ABI，再确认平板预览、取消、重试及正式扫描保存。README 的候选机型依据来自官方驱动版本，当前的 V550 安装包保持其设备范围。[机型兼容](../README.md#机型兼容)
+- 若扩展到其他 Epson 机型，先核对该机型原厂安装包、TWAIN 数据源、设备标识和 ABI，再确认平板预览、取消、重试及正式扫描保存。README 的候选机型依据来自官方驱动版本，当前的 V550 安装包保持其设备范围。[机型兼容](../README.md#机型支持与移植候选)

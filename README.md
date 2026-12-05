@@ -16,8 +16,8 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square" alt="Platform Windows">
   <img src="https://img.shields.io/badge/Scanner-Epson%20V550%20Photo-2B579A?style=flat-square" alt="Scanner Epson V550 Photo">
   <img src="https://img.shields.io/badge/Formats-TIFF%20%7C%20BMP%20%7C%20PNG%20%7C%20JPEG%20%7C%20PDF-0F766E?style=flat-square" alt="Formats TIFF BMP PNG JPEG PDF">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-4B5563?style=flat-square" alt="License MIT">
+  <a href="NOTICE.md">
+    <img src="https://img.shields.io/badge/License-Scoped%20MIT-4B5563?style=flat-square" alt="MIT 适用范围见 NOTICE">
   </a>
 </p>
 
@@ -28,7 +28,7 @@
   &nbsp;/&nbsp;
   <a href="#主题画廊">主题画廊</a>
   &nbsp;/&nbsp;
-  <a href="#机型支持与移植计划">机型支持</a>
+  <a href="#机型支持与移植候选">机型支持</a>
   &nbsp;/&nbsp;
   <a href="#从源码构建">从源码构建</a>
   &nbsp;/&nbsp;
@@ -87,10 +87,10 @@
 ## 下载与安装
 
 1. 关闭正在运行的 Epson Scan 或 MISAKA Scan。
-2. 下载并运行 **[MISAKA-Scan-0.8.6-Setup.exe](https://github.com/KamiyaShizumi/MisakaScan/releases/download/v0.8.6/MISAKA-Scan-0.8.6-Setup.exe)**（29.7 MiB，Windows x64 安装器 / x86 扫描组件），支持全新安装与原地无缝升级。
+2. 下载并运行 **[MISAKA-Scan-0.8.6-Setup.exe](https://github.com/KamiyaShizumi/MisakaScan/releases/download/v0.8.6/MISAKA-Scan-0.8.6-Setup.exe)**（29.7 MiB，Windows x64 安装器 / x86 扫描组件），可全新安装，也可从受支持的基线原地升级。
 3. 从开始菜单打开 **MISAKA Scan**，在「文件保存设置」中选择所需格式即可开始扫描。
 
-> **最新版本 v0.8.6** 完善了资源去重后的原生 DLL 加载兼容性，完整保留 648 KiB 体积缩减、11 套花卉轮换与原生 PNG 编码能力。详细更新内容见 [0.8.6 版本说明](releases/0.8.6/README.md)，历史版本见 [GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)。
+> **稳定安装版 v0.8.6** 完善了资源去重后的原生 DLL 加载兼容性，完整保留 648 KiB 体积缩减、11 套花卉轮换与原生 PNG 编码能力。详细更新内容见 [0.8.6 版本说明](releases/0.8.6/README.md)，历史版本见 [GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)。
 
 <details>
 <summary>校验安装包 SHA-256</summary>
@@ -104,15 +104,15 @@ Get-FileHash -LiteralPath .\MISAKA-Scan-0.8.6-Setup.exe -Algorithm SHA256
 
 </details>
 
-## 机型支持与移植计划
+## 机型支持与移植候选
 
-MISAKA Scan 当前面向 **Epson Perfection V550 Photo**（USB `04B8:013B`，Epson Scan 3.9.2.4）构建与发布。同系列其他 Perfection 平板扫描仪共享相近的驱动与应用架构，后续计划按官方驱动版本逐步适配：
+MISAKA Scan 当前面向 **Epson Perfection V550 Photo**（USB `04B8:013B`，Epson Scan 3.9.2.4）构建与发布。下表按 Epson 官方 Windows 驱动版本列出移植候选。候选机型需要使用各自驱动重新适配和实机验证。
 
 | Epson 机型 | 支持状态 | 官方驱动基线与说明 |
 | --- | --- | --- |
 | **Perfection V550 Photo** | **已支持** | Epson Scan 3.9.2.4，当前主线构建与实机验证目标。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V550-Photo/s/SPT_B11B210201?review-filter=Windows+11) |
-| Perfection V600 Photo | 优先适配 | Epson Scan 3.9.3.3，同属 Perfection 照片平板系列，架构最为接近。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011?review-filter=Windows+10+64-bit) |
-| Perfection V37 / V370 Photo | 移植候选 | Epson Scan 3.9.2.7，同属 3.9.2 系列界面与保存插件体系。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V370/s/SPT_B11B207221?review-filter=Windows+8+64-bit) |
+| Perfection V600 Photo | 优先移植候选 | Epson Scan 3.9.3.3，同属 Perfection 照片平板系列，可先比较设备接口和保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011?review-filter=Windows+10+64-bit) |
+| Perfection V37 / V370 Photo | 移植候选 | Epson Scan 3.9.2.7，官方为两款机型提供同一 3.9.2 驱动，可先核对界面与保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V370/s/SPT_B11B207221?review-filter=Windows+8+64-bit) |
 | Perfection V700 Photo / V750 Pro | 移植候选 | Epson Scan 3.9.2.2，高端照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V700-Photo/s/SPT_B11B178011?review-filter=Windows+10+32-bit) |
 | Perfection V800 Photo / V850 Pro | 移植候选 | Epson Scan 3.9.3.7，旗舰照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V800-Photo/s/SPT_B11B223201?review-filter=Windows+11) |
 | Perfection V500 Photo | 后续评估 | Epson Scan 3.7.7.0，早期 3.7 系列架构，需进一步评估界面与接口差异。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V500-Photo/s/SPT_B11B189011?review-filter=Windows+8+64-bit) |
@@ -124,7 +124,7 @@ MISAKA Scan 当前面向 **Epson Perfection V550 Photo**（USB `04B8:013B`，Eps
 - **系统与工具**：Windows、Python 3 + Pillow、.NET Framework 4.x（x86 与 x64 编译器）、系统自带的 `expand` 与 `makecab`。
 - **原厂构建输入**：将原版 `V550_EScan_3924_AM.exe` 置于仓库根目录，并将原版 Digital ICE 位图置于 `assets/digital-ice-original-badge.bmp`（文件校验值见 [docs/HANDOFF.md](docs/HANDOFF.md)）。
 
-### 重建 v0.8.6 安装包并运行测试
+### 重建 v0.8.6
 
 ```powershell
 New-Item -ItemType Directory -Force .agent-work/output | Out-Null
@@ -147,4 +147,4 @@ python -B -m unittest discover -s tests -p "test_*.py"
 
 ## 许可与致谢
 
-MISAKA Scan 由 **MisakaChey** 维护。项目原创代码与文档采用 [MIT License](LICENSE) 开源；Epson Scan 及相关第三方组件的版权与许可归原权利人所有，详见 [NOTICE.md](NOTICE.md)。
+MISAKA Scan 由 **MisakaChey** 维护。[MIT License](LICENSE) 适用于 [NOTICE.md](NOTICE.md) 所列 KamiyaShizumi 有权授权的原创内容。Epson 及其他第三方材料各自保留原有版权与许可。

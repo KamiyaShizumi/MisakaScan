@@ -1,0 +1,17 @@
+{
+  "archive_bytes": 27323,
+  "archive_filename": "MISAKA-Scan-0.8.7-preview.1-TWAIN-Tools.zip",
+  "archive_sha256": "89f9da7c2e1c70d40e675557ccf67b93550b96a9769833bae7860b5386acf1d3",
+  "desktop_installer_version": "0.8.6",
+  "files": {
+    ".agent-work/output/TwainV550.exe": "ac946a216a3623d6da91784465b0f2c360fb3dba8ebe1cbd536226ddc1bc9b68",
+    "LICENSE": "0d7da7ffce57fb7e6a9a4bfab8f29e845b38f8b5427107bbc97122dee52c6dbd",
+    "NOTICE.md": "c58cb2cb2e9178f946aa3e70becb50b20c497d3e22e90798d5874b119b3eabd4",
+    "README.md": "a325e9419da17fc60ed6a518ff928bc8393e79d01c63755cb26e7effe528215c",
+    "scripts/TwainTransfer.cs": "8046ce29272a6545ff2fcec230f9048156023790aeceac39fa1d0c505a80a701",
+    "scripts/TwainV550.cs": "04d2d855f14fa0b8bbef4c6c89b24bf650b40f500e46c907203eca3d53ae9798",
+    "scripts/scan_tiff.py": "130d28032b475b4b3ba42339ab10798d9b3a36e56acb36ca8702a24120ec0ae2"
+  },
+  "release_type": "twain-tools-preview",
+  "release_version": "0.8.7-preview.1"
+}
