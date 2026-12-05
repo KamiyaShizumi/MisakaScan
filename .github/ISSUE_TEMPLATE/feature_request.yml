@@ -1,0 +1,28 @@
+name: 功能建议或机型适配
+description: 提出新功能想法、体验改进或其他 Epson 机型移植建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 扫描与保存功能
+        - 界面与视觉体验
+        - 其他 Epson 机型适配
+        - 构建与工程改进
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 需求描述与使用场景
+      placeholder: 说明希望增加或改进的功能，以及对应的使用场景。
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: 目标机型与官方驱动版本（如涉及机型适配）
+      placeholder: 例如 Epson Perfection V600 Photo / Epson Scan 3.9.3.3

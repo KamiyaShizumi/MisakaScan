@@ -3,6 +3,7 @@
 | 位置 | 用途 |
 | --- | --- |
 | [`README.md`](../README.md) | 安装、机型兼容、构建与项目入口。 |
+| [`.github/`](../.github/) | GitHub Issue 模板与仓库界面配置。 |
 | [`docs/HANDOFF.md`](HANDOFF.md) | 本机构建输入、验证证据和接手续记。 |
 | [`docs/research/`](research/) | Epson V550 原厂组件、连接、预览和大幅采集研究。旧文档入口保留转链。 |
 | [`docs/engineering/`](engineering/) | 当前代码审计、性能与故障回放。 |

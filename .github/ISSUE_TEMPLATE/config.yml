@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 下载最新版本 (Releases)
+    url: https://github.com/KamiyaShizumi/MisakaScan/releases
+    about: 获取最新的 MISAKA Scan 安装包、版本说明与 SHA-256 校验文件。

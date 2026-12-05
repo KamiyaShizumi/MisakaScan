@@ -4,7 +4,7 @@
 
 ## 接手入口
 
-- 项目路径为 `firmware.program/scanner.epson.perfection.v550.photo`。从本机 `chore/local-audit` 分支接手。本地 README 美化基线为 `09e1336`，远端发布归档基线为 `255e548`。硬件目标为 Epson Perfection V550 Photo，USB `04B8:013B`。[私有 GitHub 仓库](https://github.com/KamiyaShizumi/MisakaScan)
+- 项目路径为 `firmware.program/scanner.epson.perfection.v550.photo`。`main` 分支已整合 `chore/local-audit`（`add0782`）、README 美化更新及 GitHub 仓库界面配置，并与 `origin/main` 保持同步。硬件目标为 Epson Perfection V550 Photo，USB `04B8:013B`。[私有 GitHub 仓库](https://github.com/KamiyaShizumi/MisakaScan)
 - 当前功能版本为 0.8.6，源代码版本标签指向 `b0fda97`。目录迁移提交 `255e548` 将 `release/` 改为 `releases/`。Git 历史从 0.8.5 导入，早期版本标签指向归档提交。历史构建以各版附件与校验清单为准。
 - 发布资料位于 `releases/<版本>/`。私有仓库已核对 17 个 Releases、51 个附件的大小和 SHA-256，最新版本为 `v0.8.6`。本机发布回执位于 `.agent-work/github-releases-20261205/github-receipt.json`。0.1.0 和 0.2.0 的目录式安装内容打为 ZIP，其余版本保留现有安装 EXE。0.8.5 有已知的启动回归，当前推荐 0.8.6。[GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)
 

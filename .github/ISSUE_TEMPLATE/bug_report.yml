@@ -1,0 +1,44 @@
+name: 问题反馈
+description: 报告安装、扫描、保存或界面显示方面的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量补充版本与复现信息，方便快速定位问题。
+  - type: input
+    id: version
+    attributes:
+      label: MISAKA Scan 版本
+      placeholder: 例如 v0.8.6
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统与扫描仪型号
+      placeholder: 例如 Windows 11 24H2 / Epson Perfection V550 Photo
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 MISAKA Scan
+        2. 选择保存格式或扫描参数
+        3. 点击预览或扫描
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 实际表现与预期结果
+      placeholder: 描述看到的错误提示、输出异常或与预期不符之处。
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息（可选）
+      placeholder: 截图、文件参数（DPI / 位深 / 色彩配置）或相关日志。
