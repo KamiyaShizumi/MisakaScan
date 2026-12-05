@@ -2,7 +2,7 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| [`README.md`](../README.md) | 安装、机型兼容、构建与项目入口。 |
+| [`README.md`](../README.md) / [`README.en.md`](../README.en.md) | 中英文项目入口、安装说明、机型支持与构建命令。 |
 | [`.github/`](../.github/) | GitHub Issue 模板与仓库界面配置。 |
 | [`docs/HANDOFF.md`](HANDOFF.md) | 本机构建输入、验证证据和接手续记。 |
 | [`docs/research/`](research/) | Epson V550 原厂组件、连接、预览和大幅采集研究。旧文档入口保留转链。 |
@@ -16,4 +16,4 @@
 | `V550_EScan_3924_AM.exe` | 本机原厂构建输入，保留原始路径与文件。 |
 | `.agent-work/` | 本机构建、解包副本、测试输出及发布回执。 |
 
-[许可证](../LICENSE) [版权与材料来源清单](../NOTICE.md)
+[许可证](../LICENSE) / [版权与第三方声明（中文）](../NOTICE.md) / [Copyright & Third-Party Notices (English)](../NOTICE.en.md)
