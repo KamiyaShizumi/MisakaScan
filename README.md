@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>为 Epson Perfection V550 Photo 打造的现代化 Windows 平板扫描工具</strong><br>
-  基于 Epson Scan 3.9.2.4，带来原生 PNG 无损直出、精简反射工作流与 11 套轮换花卉主题。
+  项目基于 Epson Scan 3.9.2.4，包含 Epson Scan 用户界面补丁与 Windows 兼容性补丁。<br>
+  界面补丁将无损 PNG 编码直接接入原有保存流程，并简化反射扫描设置。兼容性补丁保留 Windows 加载 DLL 所需的资源布局，同时合并磁盘上的重复资源。
 </p>
 
 <p align="center">
@@ -26,9 +27,7 @@
   &nbsp;/&nbsp;
   <a href="https://github.com/KamiyaShizumi/MisakaScan/releases">全部版本</a>
   &nbsp;/&nbsp;
-  <a href="#主题画廊">主题画廊</a>
-  &nbsp;/&nbsp;
-  <a href="#机型支持与移植候选">机型支持</a>
+  <a href="#机型支持">机型支持</a>
   &nbsp;/&nbsp;
   <a href="#从源码构建">从源码构建</a>
   &nbsp;/&nbsp;
@@ -36,9 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="assets/branding-review/2026-11-20/README.md">
-    <img src="assets/branding-review/2026-11-20/01-rose/splash-115.png" width="520" alt="MISAKA Scan 玫瑰主题开屏">
-  </a>
+  <img src="assets/branding-review/2026-11-20/01-rose/splash-115.png" width="520" alt="MISAKA Scan 玫瑰开屏">
 </p>
 
 ---
@@ -49,40 +46,7 @@
 | --- | --- |
 | **原生 PNG 无损直出** | 深度集成至「文件保存设置」，顺序提供 **TIFF、BITMAP、PNG、JPEG、PDF** 五种格式。PNG 支持 1 位黑白、8/16 位灰度与 24/48 位 RGB，完整保留 DPI 与兼容 ICC 色彩配置。 |
 | **专注平板反射扫描** | 面向照片、画册与文档反射原稿精简专业模式界面，去除胶片透射冗余选项，完整保留原生预览、自动曝光与选框操作流程。 |
-| **11 套配套花卉主题** | 每次启动按顺序轮换一套花卉视觉，同一次启动的开屏、主窗口头图与关于页保持统一主题，并保留原版 Digital ICE 标志。 |
 | **轻快启动与精简体积** | 采用消息驱动的开屏等待（由约 2.0 秒缩至约 0.45 秒），并对重复 PE 资源去重（节省 648 KiB），单文件安装包仅 29.7 MiB。 |
-
-## 主题画廊
-
-内置 **11 套配套花卉主题**：玫瑰、百合、郁金香、向日葵、绣球、蝴蝶兰、荷花、虞美人、大丽花、铃兰、樱花，随每次启动顺序轮换。
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="assets/branding-review/2026-11-20/01-rose/splash-115.png" width="260" alt="玫瑰主题开屏"><br>
-      <sub><strong>01 / 玫瑰</strong></sub>
-    </td>
-    <td align="center">
-      <img src="assets/branding-review/2026-11-20/05-hydrangea/splash-115.png" width="260" alt="绣球主题开屏"><br>
-      <sub><strong>05 / 绣球</strong></sub>
-    </td>
-    <td align="center">
-      <img src="assets/branding-review/2026-11-20/11-cherry-blossom/splash-115.png" width="260" alt="樱花主题开屏"><br>
-      <sub><strong>11 / 樱花</strong></sub>
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary>展开查看全部 11 套花卉开屏与主窗口头图对照</summary>
-
-<p align="center">
-  <img src="assets/branding-review/2026-11-20/overview.png" width="820" alt="11 套配套花卉开屏与主窗口头图总览">
-</p>
-
-完整单图与配对说明见 [开屏与主页面头图审阅](assets/branding-review/2026-11-20/README.md)。
-
-</details>
 
 ## 下载与安装
 
@@ -90,7 +54,7 @@
 2. 下载并运行 **[MISAKA-Scan-0.8.6-Setup.exe](https://github.com/KamiyaShizumi/MisakaScan/releases/download/v0.8.6/MISAKA-Scan-0.8.6-Setup.exe)**（29.7 MiB，Windows x64 安装器 / x86 扫描组件），可全新安装，也可从受支持的基线原地升级。
 3. 从开始菜单打开 **MISAKA Scan**，在「文件保存设置」中选择所需格式即可开始扫描。
 
-> **稳定安装版 v0.8.6** 完善了资源去重后的原生 DLL 加载兼容性，完整保留 648 KiB 体积缩减、11 套花卉轮换与原生 PNG 编码能力。详细更新内容见 [0.8.6 版本说明](releases/0.8.6/README.md)，历史版本见 [GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)。
+> **稳定安装版 v0.8.6** 修复了资源去重后的原生 DLL 加载问题，仍节省 648 KiB 并提供原生 PNG 编码。详细更新内容见 [0.8.6 版本说明](releases/0.8.6/README.md)，历史版本见 [GitHub Releases](https://github.com/KamiyaShizumi/MisakaScan/releases)。
 
 <details>
 <summary>校验安装包 SHA-256</summary>
@@ -104,18 +68,18 @@ Get-FileHash -LiteralPath .\MISAKA-Scan-0.8.6-Setup.exe -Algorithm SHA256
 
 </details>
 
-## 机型支持与移植候选
+## 机型支持
 
-MISAKA Scan 当前面向 **Epson Perfection V550 Photo**（USB `04B8:013B`，Epson Scan 3.9.2.4）构建与发布。下表按 Epson 官方 Windows 驱动版本列出移植候选。候选机型需要使用各自驱动重新适配和实机验证。
+当前安装包面向已通过实机验证的 **Epson Perfection V550 Photo**（USB `04B8:013B`，Epson Scan 3.9.2.4）。表中标为「预计支持」的机型依据 Epson 官方 Windows 驱动版本列出，仍需针对各机型驱动适配并进行实机验证。
 
 | Epson 机型 | 支持状态 | 官方驱动基线与说明 |
 | --- | --- | --- |
 | **Perfection V550 Photo** | **已支持** | Epson Scan 3.9.2.4，当前主线构建与实机验证目标。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V550-Photo/s/SPT_B11B210201?review-filter=Windows+11) |
-| Perfection V600 Photo | 优先移植候选 | Epson Scan 3.9.3.3，同属 Perfection 照片平板系列，可先比较设备接口和保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011?review-filter=Windows+10+64-bit) |
-| Perfection V37 / V370 Photo | 移植候选 | Epson Scan 3.9.2.7，官方为两款机型提供同一 3.9.2 驱动，可先核对界面与保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V370/s/SPT_B11B207221?review-filter=Windows+8+64-bit) |
-| Perfection V700 Photo / V750 Pro | 移植候选 | Epson Scan 3.9.2.2，高端照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V700-Photo/s/SPT_B11B178011?review-filter=Windows+10+32-bit) |
-| Perfection V800 Photo / V850 Pro | 移植候选 | Epson Scan 3.9.3.7，旗舰照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V800-Photo/s/SPT_B11B223201?review-filter=Windows+11) |
-| Perfection V500 Photo | 后续评估 | Epson Scan 3.7.7.0，早期 3.7 系列架构，需进一步评估界面与接口差异。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V500-Photo/s/SPT_B11B189011?review-filter=Windows+8+64-bit) |
+| Perfection V600 Photo | 预计支持 | Epson Scan 3.9.3.3，同属 Perfection 照片平板系列，可先比较设备接口和保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011?review-filter=Windows+10+64-bit) |
+| Perfection V37 / V370 Photo | 预计支持 | Epson Scan 3.9.2.7，官方为两款机型提供同一 3.9.2 驱动，可先核对界面与保存组件。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V370/s/SPT_B11B207221?review-filter=Windows+8+64-bit) |
+| Perfection V700 Photo / V750 Pro | 预计支持 | Epson Scan 3.9.2.2，高端照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V700-Photo/s/SPT_B11B178011?review-filter=Windows+10+32-bit) |
+| Perfection V800 Photo / V850 Pro | 预计支持 | Epson Scan 3.9.3.7，旗舰照片平板系列。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V800-Photo/s/SPT_B11B223201?review-filter=Windows+11) |
+| Perfection V500 Photo | 预计支持 | Epson Scan 3.7.7.0，早期 3.7 系列架构，需进一步评估界面与接口差异。[支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V500-Photo/s/SPT_B11B189011?review-filter=Windows+8+64-bit) |
 
 ## 从源码构建
 
