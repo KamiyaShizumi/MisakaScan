@@ -18,7 +18,7 @@ KamiyaShizumi 仅对本人有权授权的原创修改、改进及相应文档主
 
 ## 精工爱普生株式会社
 
-属于精工爱普生株式会社的 Epson Scan、V550 驱动、TWAIN 数据源、固件、安装组件、原有位图及其他原始部分，其著作权归精工爱普生株式会社所有。项目尊重并保留其版权和许可声明。原始资料来自本机留存的 `V550_EScan_3924_AM.exe`；修改构建中的原有组件继续保留安装包内相应的许可文件与署名。[Epson V550 官方支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V550-Photo/s/SPT_B11B210201?review-filter=Windows+11)
+Epson 原厂组件的著作权全部归精工爱普生株式会社（Seiko Epson Corporation）所有，包括原厂 Epson Scan、V550 驱动、TWAIN 数据源、固件、安装组件及原有位图。原始资料来自本机留存的 `V550_EScan_3924_AM.exe`。修改构建保留原厂组件随附的许可证和版权声明。随附的第三方材料适用各自的权利和许可。[Epson V550 官方支持页](https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V550-Photo/s/SPT_B11B210201?review-filter=Windows+11)
 
 ## 其他第三方材料
 
@@ -32,10 +32,12 @@ KamiyaShizumi 仅对本人有权授权的原创修改、改进及相应文档主
 | NumPy | NumPy Developers、NumPy 随附组件各自的权利人 | `Lib/site-packages/numpy-2.5.4.dist-info/licenses/`，含 NumPy 及各组件的许可文件 |
 | Microsoft Visual C++ 运行库 | Microsoft Corporation | 历史包内的 `vcruntime140.dll`、`vcruntime140_1.dll` 属于原有运行时；后续分发先复核具体来源及 Microsoft 适用条款 |
 
-## 来源或授权待核实
+## 公开分发建议
 
-- 花卉及其他位图审阅素材包含原厂底稿、生成素材或后期合成。安装图标、预览图、`slides/` 截图和原件中的 Digital ICE 等标志按个别素材核对来源与分发权利。
-- 其余历史脚本、导入片段及未能逐项追溯的修改，需先核对出处和可授权范围。现有版本、资源包和工作记录保留原有声明。
-- 上述待核实材料留在现有归档中，等待权利范围确认后再考虑重新分发。本文件提供权利范围清单，不扩大任何第三方许可。
+以下材料不建议公开分发。任何再分发均以适用许可证和权利人授予的权限为准。
+
+- Epson 原厂组件及包含这些组件的历史安装包、运行包和资源包。
+- 含原厂底稿、生成素材或后期合成的审阅图，以及来源或公开分发权待核实的安装图标、预览图、`slides/` 截图和 Digital ICE 等标志。
+- 来源或授权范围待核实的历史脚本、导入片段及未能逐项追溯的修改。
 
 声明采用许可证与第三方清单分开维护的方式。[OSI MIT License](https://opensource.org/license/mit) [Microsoft PowerToys NOTICE](https://github.com/microsoft/PowerToys/blob/main/NOTICE.md)

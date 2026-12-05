@@ -5,6 +5,10 @@
 <h1 align="center">MISAKA Scan</h1>
 
 <p align="center">
+  <strong>简体中文</strong> / <a href="README.en.md" lang="en">English</a>
+</p>
+
+<p align="center">
   <strong>为 Epson Perfection V550 Photo 打造的现代化 Windows 平板扫描工具</strong><br>
   项目基于 Epson Scan 3.9.2.4，包含 Epson Scan 用户界面补丁与 Windows 兼容性补丁。<br>
   界面补丁将无损 PNG 编码直接接入原有保存流程，并简化反射扫描设置。兼容性补丁保留 Windows 加载 DLL 所需的资源布局，同时合并磁盘上的重复资源。
