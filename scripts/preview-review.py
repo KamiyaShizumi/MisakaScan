@@ -54,7 +54,7 @@ class PreviewReview:
         self.selection = None
         self.border = None
         self.margin = tk.StringVar(value="3")
-        self.valid_margin = 3
+        self.valid_margin = 3.0
         self.corrected = tk.BooleanVar(value=False)
         self.corrected_image = None
         self.rotation = 0
@@ -119,7 +119,7 @@ class PreviewReview:
             button.grid(row=row, column=col, columnspan=span, sticky="ew", padx=1, pady=1)
             self.actions.append(button)
         ttk.Label(select_tools, text="留边（mm）").grid(row=2, column=0, sticky="w")
-        self.margin_box = ttk.Spinbox(select_tools, from_=1, to=30, width=4,
+        self.margin_box = ttk.Spinbox(select_tools, from_=0.5, to=30.0, increment=0.5, width=5,
                                       textvariable=self.margin, command=self.crop_changed)
         self.margin_box.grid(row=2, column=1, sticky="w")
         self.margin_box.bind("<Return>", self.crop_changed)
@@ -403,17 +403,24 @@ class PreviewReview:
         width, height = self.image.size
         if self.border:
             _, margin = self.crop_geometry()
-            detail = f"边框倾斜 {self.border.angle:+.1f}°"
+            detail = f"边框倾斜 {self.border.angle:+.2f}°"
             if image_dpi(self.image):
                 detail += f"   留边 {margin:.1f} mm"
                 if margin + .05 < self.valid_margin:
                     detail += "（受扫描范围限制）"
             else:
                 detail += "   图像缺少 DPI"
+            if self.selection:
+                left, top, right, bottom = self.selection
+                w_px, h_px = max(0, right - left), max(0, bottom - top)
+                est_mib = (w_px * h_px * 3) / (1024 * 1024)
+                detail += f"   {w_px} × {h_px} px (约 {est_mib:.2f} MiB)"
             self.status.set(detail)
         elif self.selection:
             left, top, right, bottom = self.selection
-            self.status.set(f"选框 ({left}, {top})   {right - left} × {bottom - top} 像素")
+            w_px, h_px = right - left, bottom - top
+            est_mib = (w_px * h_px * 3) / (1024 * 1024)
+            self.status.set(f"选框 ({left}, {top})   {w_px} × {h_px} 像素 (约 {est_mib:.2f} MiB)")
         else:
             self.status.set(f"{width} × {height} 像素   拖动鼠标可绘制边框")
 
@@ -463,7 +470,7 @@ class PreviewReview:
 
     @property
     def margin_value(self):
-        return int(self.margin.get())
+        return float(self.margin.get())
 
     def crop_geometry(self):
         border = self.border or DocumentBorder.from_bounds(self.selection)
@@ -480,10 +487,10 @@ class PreviewReview:
             return
         try:
             value = self.margin_value
-            if not 1 <= value <= 30:
+            if not 0.5 <= value <= 30.0:
                 raise ValueError
         except ValueError:
-            self.margin.set(str(self.valid_margin))
+            self.margin.set(f"{self.valid_margin:g}")
             value = self.valid_margin
             invalid = True
         else:
@@ -502,7 +509,7 @@ class PreviewReview:
             self.fit_image()
         self.show_status()
         if invalid:
-            self.status.set("请输入 1 到 30 mm 的整数留边。")
+            self.status.set("请输入 0.5 到 30 mm 的留边。")
         self.schedule()
 
     def resized(self, _):

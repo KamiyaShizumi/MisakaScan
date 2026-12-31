@@ -32,9 +32,20 @@ def checked_manifest(build):
     return manifest
 
 
+def write_sha256sums(folder: Path) -> Path:
+    candidates = sorted(
+        p for p in folder.iterdir()
+        if p.is_file() and (p.name in ("manifest.json", "README.md") or p.suffix.lower() == ".zip")
+    )
+    lines = [f"{sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in candidates]
+    out = folder / "SHA256SUMS.txt"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
 def publish(version, build_name, notes):
-    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
-        raise ValueError("Use a version such as 0.1.0.")
+    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?", version):
+        raise ValueError("Use a version such as 0.1.0 or 0.9.0-alpha.5.")
     if not re.fullmatch(r"Misaka-Scan-[A-Za-z0-9.-]+", build_name):
         raise ValueError("Choose a named project build.")
     build = PROJECT / ".agent-work" / "output" / build_name
@@ -57,6 +68,7 @@ def publish(version, build_name, notes):
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                                              encoding="utf-8")
         checked_manifest(stage)
+        write_sha256sums(stage)
         stage.rename(target)
     return target
 

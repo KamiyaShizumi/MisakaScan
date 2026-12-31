@@ -33,7 +33,82 @@ def offsets(values, big):
     return struct.pack(f"<{len(values)}{'Q' if big else 'I'}", *values)
 
 
-def write_tiff(source, output, *, compress=False, big=False, icc=b""):
+def _lzw_compress_tiff(data: bytes) -> bytes:
+    """Pure-Python TIFF 6.0 MSB-first early-change LZW encoder (mirrors macos/core/src/lzw.rs)."""
+    CLEAR_CODE = 256
+    EOI_CODE = 257
+    MAX_CODE_LIMIT = 4094
+
+    out = bytearray()
+    bit_buf = 0
+    bit_count = 0
+
+    def write_code(code: int, width: int) -> None:
+        nonlocal bit_buf, bit_count
+        bit_buf = (bit_buf << width) | code
+        bit_count += width
+        while bit_count >= 8:
+            bit_count -= 8
+            out.append((bit_buf >> bit_count) & 0xFF)
+            bit_buf &= (1 << bit_count) - 1
+
+    code_width = 9
+    table = {(i,): i for i in range(256)}
+    next_code = 258
+    write_code(CLEAR_CODE, code_width)
+
+    if data:
+        table_bytes = {bytes((i,)): i for i in range(256)}
+        del table
+        prefix = data[0:1]
+        for b in data[1:]:
+            candidate = prefix + bytes((b,))
+            if candidate in table_bytes:
+                prefix = candidate
+            else:
+                write_code(table_bytes[prefix], code_width)
+                if next_code < MAX_CODE_LIMIT:
+                    table_bytes[candidate] = next_code
+                    next_code += 1
+                    # TIFF early change: bump width one entry earlier than GIF (after increment).
+                    if next_code in (512, 1024, 2048):
+                        code_width += 1
+                else:
+                    write_code(CLEAR_CODE, code_width)
+                    table_bytes = {bytes((i,)): i for i in range(256)}
+                    next_code = 258
+                    code_width = 9
+                prefix = bytes((b,))
+        write_code(table_bytes[prefix], code_width)
+
+    write_code(EOI_CODE, code_width)
+    if bit_count > 0:
+        out.append((bit_buf << (8 - bit_count)) & 0xFF)
+    return bytes(out)
+
+
+def _normalize_compression(compress: bool, compression):
+    if compression is None:
+        return "deflate" if compress else "none"
+    comp = str(compression).lower()
+    if comp not in ("none", "lzw", "deflate"):
+        raise ValueError(f"Unsupported TIFF compression: {compression}")
+    return comp
+
+
+def _compression_tag(comp: str) -> int:
+    return {"none": 1, "lzw": 5, "deflate": 8}[comp]
+
+
+def _encode_strip(strip: bytes, comp: str) -> bytes:
+    if comp == "deflate":
+        return zlib.compress(strip, level=1)
+    if comp == "lzw":
+        return _lzw_compress_tiff(strip)
+    return strip
+
+
+def write_tiff(source, output, *, compress=False, compression=None, big=False, icc=b""):
     if len(icc) > ICC_LIMIT:
         raise ValueError("The ICC profile is too large.")
     magic, width, height, dpi, depth = HEADER.unpack(exact(source, HEADER.size))
@@ -51,19 +126,23 @@ def write_tiff(source, output, *, compress=False, big=False, icc=b""):
             raise ValueError("Extra bytes after the last scan row.")
 
     return write_rgb_strips(read_strips(), output, width, height, dpi, depth, rows,
-                            compress=compress, big=big, icc=icc)
+                            compress=compress, compression=compression, big=big, icc=icc)
 
 
-def write_rgb_strips(source, output, width, height, dpi, depth, rows, *, compress=False, big=False, icc=b""):
+def write_rgb_strips(source, output, width, height, dpi, depth, rows, *,
+                     compress=False, compression=None, big=False, icc=b""):
+    comp = _normalize_compression(compress, compression)
     if (len(icc) > ICC_LIMIT or not 0 < min(width, height, rows) or max(width, height) > 100_000 or
             not 1 <= dpi <= 6400 or depth not in (24, 48)):
         raise ValueError("Invalid TIFF strip parameters.")
     stride = width * depth // 8
     strips = (height + rows - 1) // rows
     maximum_strip = rows * stride
-    if compress:
+    if comp == "deflate":
         # zlib compressBound(), including wrapper overhead for each strip.
         maximum_strip += (maximum_strip >> 12) + (maximum_strip >> 14) + (maximum_strip >> 25) + 13
+    elif comp == "lzw":
+        maximum_strip = int(maximum_strip * 1.5) + 64
     big = big or maximum_strip * strips + 16 * strips + len(icc) + 4096 >= (1 << 32)
     output.write(b"II" + (b"+\0\x08\0\0\0" + b"\0" * 8 if big else b"*\0" + b"\0" * 4))
     positions, lengths = [], []
@@ -72,8 +151,7 @@ def write_rgb_strips(source, output, width, height, dpi, depth, rows, *, compres
         if index >= strips or len(strip) != min(rows, height - index * rows) * stride:
             raise ValueError("The TIFF strip has an unexpected byte count.")
         pixels.update(strip)
-        if compress:
-            strip = zlib.compress(strip, level=1)
+        strip = _encode_strip(strip, comp)
         positions.append(output.tell())
         lengths.append(len(strip))
         output.write(strip)
@@ -89,7 +167,7 @@ def write_rgb_strips(source, output, width, height, dpi, depth, rows, *, compres
     entries = [
         uint(256, width), uint(257, height),
         (258, 3, 3, struct.pack("<3H", depth // 3, depth // 3, depth // 3)),
-        short(259, 8 if compress else 1), short(262, 2),
+        short(259, _compression_tag(comp)), short(262, 2),
         (273, 16 if big else 4, strips, offsets(positions, big)),
         short(274, 1), short(277, 3), uint(278, rows),
         (279, 16 if big else 4, strips, offsets(lengths, big)),
@@ -101,7 +179,61 @@ def write_rgb_strips(source, output, width, height, dpi, depth, rows, *, compres
         entries.append((34675, 7, len(icc), icc))
     write_directory(output, entries, big)
     return {"width": width, "height": height, "dpi": dpi, "bits_per_pixel": depth,
-            "strips": strips, "bigtiff": big, "compression": "deflate" if compress else "none",
+            "strips": strips, "bigtiff": big, "compression": comp,
+            "bytes": output.tell(), "pixel_sha256": pixels.hexdigest()}
+
+
+def write_gray_strips(source, output, width, height, dpi, bits_per_sample, rows, *,
+                      compression="none", big=False, icc=b""):
+    """Write 1-, 8-, or 16-bit grayscale (BlackIsZero, spp=1) TIFF or BigTIFF strips."""
+    comp = _normalize_compression(False, compression)
+    if (len(icc) > ICC_LIMIT or not 0 < min(width, height, rows) or max(width, height) > 100_000 or
+            not 1 <= dpi <= 6400 or bits_per_sample not in (1, 8, 16)):
+        raise ValueError("Invalid grayscale TIFF strip parameters.")
+    stride = (width * bits_per_sample + 7) // 8
+    strips = (height + rows - 1) // rows
+    maximum_strip = rows * stride
+    if comp == "deflate":
+        maximum_strip += (maximum_strip >> 12) + (maximum_strip >> 14) + (maximum_strip >> 25) + 13
+    elif comp == "lzw":
+        maximum_strip = int(maximum_strip * 1.5) + 64
+    big = big or maximum_strip * strips + 16 * strips + len(icc) + 4096 >= (1 << 32)
+    output.write(b"II" + (b"+\0\x08\0\0\0" + b"\0" * 8 if big else b"*\0" + b"\0" * 4))
+    positions, lengths = [], []
+    pixels = sha256()
+    for index, strip in enumerate(source):
+        if index >= strips or len(strip) != min(rows, height - index * rows) * stride:
+            raise ValueError("The grayscale TIFF strip has an unexpected byte count.")
+        pixels.update(strip)
+        strip = _encode_strip(strip, comp)
+        positions.append(output.tell())
+        lengths.append(len(strip))
+        output.write(strip)
+    if len(positions) != strips:
+        raise EOFError("The grayscale TIFF stream ended before its final strip.")
+
+    def uint(tag, value):
+        return tag, 4, 1, struct.pack("<I", value)
+
+    def short(tag, value):
+        return tag, 3, 1, struct.pack("<H", value)
+
+    entries = [
+        uint(256, width), uint(257, height),
+        short(258, bits_per_sample),
+        short(259, _compression_tag(comp)), short(262, 1),
+        (273, 16 if big else 4, strips, offsets(positions, big)),
+        short(274, 1), short(277, 1), uint(278, rows),
+        (279, 16 if big else 4, strips, offsets(lengths, big)),
+        (282, 5, 1, struct.pack("<II", dpi, 1)),
+        (283, 5, 1, struct.pack("<II", dpi, 1)),
+        short(284, 1), short(296, 2),
+    ]
+    if icc:
+        entries.append((34675, 7, len(icc), icc))
+    write_directory(output, entries, big)
+    return {"width": width, "height": height, "dpi": dpi, "bits_per_pixel": bits_per_sample,
+            "strips": strips, "bigtiff": big, "compression": comp,
             "bytes": output.tell(), "pixel_sha256": pixels.hexdigest()}
 
 
@@ -149,7 +281,7 @@ def stop_capture(child):
         child.wait()
 
 
-def publish_scan(destination, geometry, *, compress, big, icc=b"", cancel=None):
+def publish_scan(destination, geometry, *, compress=False, compression=None, big=False, icc=b"", cancel=None):
     root = ROOT.resolve(strict=True)
     folder = destination.parent.resolve(strict=True)
     target = folder / destination.name
@@ -180,7 +312,7 @@ def publish_scan(destination, geometry, *, compress, big, icc=b"", cancel=None):
                 watcher.start()
             try:
                 with partial.open("xb") as output:
-                    report = write_tiff(child.stdout, output, compress=compress, big=big, icc=icc)
+                    report = write_tiff(child.stdout, output, compress=compress, compression=compression, big=big, icc=icc)
                 if child.wait() != 0:
                     raise RuntimeError("TWAIN did not close the capture successfully.")
             except (Exception, KeyboardInterrupt) as error:
@@ -211,7 +343,8 @@ if __name__ == "__main__":
     parser.add_argument("depth", type=int, choices=(24, 48))
     parser.add_argument("area", type=float, nargs=4, metavar="INCH")
     parser.add_argument("--deflate", action="store_true")
+    parser.add_argument("--compression", choices=("none", "lzw", "deflate"), default=None)
     parser.add_argument("--bigtiff", action="store_true")
     args = parser.parse_args()
     print(json.dumps(publish_scan(args.output, (args.dpi, args.depth, *args.area),
-                                  compress=args.deflate, big=args.bigtiff)))
+                                  compress=args.deflate, compression=args.compression, big=args.bigtiff)))

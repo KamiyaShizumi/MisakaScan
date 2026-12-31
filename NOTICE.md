@@ -14,6 +14,7 @@ Copyright (c) 2026 KamiyaShizumi (aka MisakaChey)
 | `scripts/PngScanPlugin.cs`、`scripts/PngScanWriter.cs`、`scripts/EpPng.il`、`scripts/build-png-plugin.py` | 项目自行编写的 PNG 接口、编码器与构建代码。 |
 | `scripts/build-epson-scan.py`、`scripts/build-installer.py`、`scripts/MisakaSetup.cs`、`scripts/publish-release.py`、`scripts/patches/compact-resources.py` | 项目自行编写的构建、安装、发布和资源去重逻辑。 |
 | `tests/native/TwainTransferReplay.cs`、`tests/test_scan_recovery.py`、`tests/test_scan_tiff.py` | 项目自行编写的传输回放、故障及 TIFF 验证代码。 |
+| `macos/core/`、`macos/app/`、`macos/scripts/`、`tests/test_macos_core.py`、`docs/macos/` | 本轮新增的 macOS Apple Silicon 零依赖 Rust 核心、Swift 原生应用、IOKit 只读探测辅助、构建验证脚本与文档（不含任何 Epson 专有二进制或原厂位图）。 |
 | 本次新增的整理、审计与交接文档 | 项目原创说明文字。引用、复制的代码和外部素材仍按各自条款处理。 |
 
 补丁脚本中的原版字节、逆向证据中的原厂代码、复合资源，以及由这些内容和原创代码共同组成的二进制文件，均按各部分各自的权利和许可处理。

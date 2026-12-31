@@ -14,6 +14,7 @@ Project maintainer KamiyaShizumi (aka MisakaChey) claims copyright only in the o
 | `scripts/PngScanPlugin.cs`, `scripts/PngScanWriter.cs`, `scripts/EpPng.il`, `scripts/build-png-plugin.py` | The project's own PNG interface, encoder, and build code. |
 | `scripts/build-epson-scan.py`, `scripts/build-installer.py`, `scripts/MisakaSetup.cs`, `scripts/publish-release.py`, `scripts/patches/compact-resources.py` | The project's own build, installation, release, and resource deduplication code. |
 | `tests/native/TwainTransferReplay.cs`, `tests/test_scan_recovery.py`, `tests/test_scan_tiff.py` | The project's own transfer replay, error recovery, and TIFF verification code. |
+| `macos/core/`, `macos/app/`, `macos/scripts/`, `tests/test_macos_core.py`, `docs/macos/` | Newly added macOS Apple Silicon zero-dependency Rust core, native Swift app, user-space IOKit probe helper, build/verification scripts, and docs (contains no Epson proprietary binaries or original bitmaps). |
 | Documentation for repository organization, audits, and handoff | Original project text. Quotations, copied code, and external materials are subject to their respective terms. |
 
 Original vendor bytes in patch scripts, original vendor code in reverse-engineering records, composite resources, and binaries combining any of these with original project code remain subject to the rights and licenses of their respective parts.

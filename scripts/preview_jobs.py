@@ -53,6 +53,7 @@ class ScanJobDialog:
         self.blend = tk.StringVar(value="线性融合")
         self.retry = tk.StringVar()
         self.allow_bed = tk.BooleanVar(value=False)
+        self.prefer_twain = tk.BooleanVar(value=False)
         self.offsets = tk.StringVar()
         self.estimate = tk.StringVar()
         if folder:
@@ -78,16 +79,19 @@ class ScanJobDialog:
                 fallback = ttk.Checkbutton(self.form, text="允许低纹理区域按扫描台坐标拼接", variable=self.allow_bed)
                 fallback.grid(row=6, column=0, columnspan=2, sticky="w", pady=3)
                 self.options.append(fallback)
+                twain_opt = ttk.Checkbutton(self.form, text="<= 600 DPI 时优先使用 TWAIN 采集", variable=self.prefer_twain)
+                twain_opt.grid(row=7, column=0, columnspan=2, sticky="w", pady=3)
+                self.options.append(twain_opt)
             else:
                 self.status.set("反射扫描，24 位 RGB。实验功能支持最大 4 × 5 英寸。")
                 self.dpi.trace_add("write", lambda *_: self.update_estimate())
                 self.update_estimate()
-                ttk.Label(self.form, textvariable=self.estimate).grid(row=7, column=0, columnspan=2, sticky="w")
+                ttk.Label(self.form, textvariable=self.estimate).grid(row=8, column=0, columnspan=2, sticky="w")
         self.progress = ttk.Progressbar(self.form, mode="determinate", length=230)
-        self.progress.grid(row=8, column=0, columnspan=2, sticky="ew", pady=(9, 3))
-        ttk.Label(self.form, textvariable=self.status, wraplength=330).grid(row=9, column=0, columnspan=2, sticky="w")
+        self.progress.grid(row=9, column=0, columnspan=2, sticky="ew", pady=(9, 3))
+        ttk.Label(self.form, textvariable=self.status, wraplength=330).grid(row=10, column=0, columnspan=2, sticky="w")
         footer = ttk.Frame(self.form)
-        footer.grid(row=10, column=0, columnspan=2, sticky="e", pady=(12, 0))
+        footer.grid(row=11, column=0, columnspan=2, sticky="e", pady=(12, 0))
         self.cancel_button = ttk.Button(footer, text="关闭", command=self.close)
         self.cancel_button.pack(side="left", padx=(0, 8))
         if not experimental:
@@ -127,8 +131,9 @@ class ScanJobDialog:
             raise ValueError("选区太小，请减少块数或重叠宽度。")
         limit = ((w - shared + cols - 1) // cols + shared if cols > 1 else w,
                  (h - shared + rows - 1) // rows + shared if rows > 1 else h)
+        capture_mode = "twain" if (dpi > 600 or self.prefer_twain.get()) else "wia"
         plan = planned_grid(dpi, (x, y, w, h), limit, (shared if cols > 1 else 0, shared if rows > 1 else 0),
-                            output_dpi=int(self.output_dpi.get()), capture_mode="twain" if dpi > 600 else "wia")
+                            output_dpi=int(self.output_dpi.get()), capture_mode=capture_mode)
         if len(plan["tiles"]) != rows * cols:
             raise ValueError("选区无法按指定网格分块。请调整行数、列数或重叠宽度。")
         plan["blend"] = {"线性融合": "linear", "按块中心": "midpoint", "优先高 DPI": "higher-dpi"}[self.blend.get()]

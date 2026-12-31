@@ -11,3 +11,8 @@ __pycache__/
 *.dll
 *.exe
 *.netmodule
+/macos/core/target/
+/macos/app/.build/
+/macos/app/.swiftpm/
+/macos/.staged-assets/
+*.xcuserstate

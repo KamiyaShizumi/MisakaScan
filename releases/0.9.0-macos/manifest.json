@@ -1,0 +1,11 @@
+{
+  "release_version": "0.9.0",
+  "distribution": "public",
+  "single_entry": "Install MISAKA Scan.app",
+  "archive_filename": "MISAKA-Scan-0.9.0-macOS-arm64-Installer.zip",
+  "archive_bytes": 3493186,
+  "archive_sha256": "15c11a85971f658836a57bfec1266066a15b0f0d6022c3b56853980c7eb1f3bd",
+  "vendor_ica_dmg_bundled": false,
+  "vendor_ica_dmg_sha256": null,
+  "private_original_splash_bundled": false
+}

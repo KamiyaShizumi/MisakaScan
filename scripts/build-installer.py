@@ -24,11 +24,46 @@ BUILDS = PROJECT / ".agent-work" / "output"
 ICON = PROJECT / "assets" / "misaka-scan-setup-icon.png"
 MAINTAINER = "KamiyaShizumi (aka MisakaChey)"
 VERIFY = runpy.run_path(str(Path(__file__).with_name("publish-release.py")))["checked_manifest"]
-VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
+VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?"
+RELEASE_DIR_NAME = r"[A-Za-z0-9][A-Za-z0-9.-]*"
 CORE_PATHS = {"escndv.exe": "", "esui.dll": "es00eb/", "escires.dll": "es00eb/"}
 RESOURCE_PATHS = {"esres.dll": "es00eb/local", "eptifres.dll": "es00eb/ffmt/local",
                   "escndvrs.dll": "local", "escfgres.dll": "local"}
 ICON_SIZES = (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)
+
+
+def numeric_assembly_version(version):
+    match = re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?", version)
+    if not match:
+        raise ValueError(f"Invalid version string: {version}")
+    major, minor, patch, pre = match.groups()
+    build = "0"
+    if pre:
+        tail = pre.split(".")[-1]
+        if tail.isdigit() and int(tail) <= 65535:
+            build = str(int(tail))
+    return f"{major}.{minor}.{patch}.{build}"
+
+
+def write_sha256sums(folder):
+    entries = []
+    for item in sorted(folder.iterdir(), key=lambda p: p.name):
+        if item.is_file() and item.name != "SHA256SUMS.txt":
+            entries.append(f"{sha256(item.read_bytes()).hexdigest()}  {item.name}")
+    out = folder / "SHA256SUMS.txt"
+    out.write_text("\n".join(entries) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
+def current_source_commit():
+    repo = str(PROJECT).replace("\\", "/")
+    try:
+        return subprocess.run(
+            ["git", "-c", f"safe.directory={repo}", "-C", repo, "rev-parse", "--short", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except Exception:
+        return "unknown"
 
 
 def known_bases(manifest):
@@ -37,11 +72,28 @@ def known_bases(manifest):
         "Misaka-Scan-3.9.2.4-unified-preview-final", "Misaka-Scan-3.9.2.4-audit-handoff",
         "Misaka-Scan-3.9.2.4-native-marquees",
     )))
-    rows = [manifest, *(json.loads(file.read_text(encoding="utf-8")) for file in histories if file.is_file())]
+    rows = [manifest]
+    for file in histories:
+        try:
+            if file.is_file():
+                rows.append(json.loads(file.read_text(encoding="utf-8")))
+        except OSError:
+            continue
     hashes = {row["repacked"]["EsCore.cab"]["Esui.dll"][key]
               for row in rows for key in ("source_sha256", "output_sha256")}
+    # Ensure strict superset of 0.8.6's embedded upgrade-bases.txt even if historical scratch dirs are inaccessible.
+    prev_setup = RELEASES / "0.8.6" / "MISAKA-Scan-0.8.6-Setup.exe"
+    if prev_setup.is_file():
+        try:
+            with ZipFile(embedded_payload(prev_setup)) as archive:
+                for line in archive.read("upgrade-bases.txt").decode("ascii").splitlines():
+                    line = line.strip()
+                    if re.fullmatch(r"[a-f0-9]{64}", line):
+                        hashes.add(line)
+        except Exception:
+            pass
     for file in RELEASES.glob("*/manifest.json"):
-        if not re.fullmatch(VERSION, file.parent.name):
+        if not re.fullmatch(RELEASE_DIR_NAME, file.parent.name):
             continue
         metadata = json.loads(file.read_text(encoding="utf-8"))
         value = metadata.get("esui_sha256") or metadata.get("payload_files", {}).get("upgrade/es00eb/esui.dll")
@@ -152,10 +204,13 @@ def embedded_payload(executable):
     return BytesIO(data[start + 4:limit])
 
 
-def build(version, source):
+def build(version, source, release_dir=None):
     if not re.fullmatch(VERSION, version):
-        raise ValueError("Use a version such as 0.8.3.")
-    if re.fullmatch(VERSION, source):
+        raise ValueError("Use a version such as 0.8.3 or 0.9.0-alpha.5.")
+    target_dir = release_dir if release_dir is not None else version
+    if not re.fullmatch(RELEASE_DIR_NAME, target_dir) or target_dir.endswith("."):
+        raise ValueError("Invalid release directory name.")
+    if re.fullmatch(VERSION, source) and (RELEASES / source).is_dir():
         base, source_key = RELEASES / source, "source_release"
     elif re.fullmatch(r"Misaka-Scan-[A-Za-z0-9.-]+", source) and not source.endswith("."):
         base, source_key = BUILDS / source, "source_build"
@@ -163,16 +218,24 @@ def build(version, source):
         raise ValueError("Use a local release version or named build.")
     if RELEASES.resolve() != RELEASES or base.resolve() != base:
         raise ValueError("Use project-local build and release paths.")
-    release = RELEASES / version
+    release = RELEASES / target_dir
     if release.exists() or release.is_symlink():
         raise FileExistsError(release)
+    notes_path = PROJECT / "docs" / f"release-{target_dir}.md"
+    if not notes_path.is_file():
+        notes_path = PROJECT / "docs" / f"release-{version}.md"
+    if not notes_path.is_file():
+        raise FileNotFoundError(f"Missing release notes: {notes_path}")
     manifest = VERIFY(base)
+    assembly_ver = numeric_assembly_version(version)
+    is_prerelease = "-" in version
+    setup_title = f"MISAKA Scan Setup ({version})" if is_prerelease else "MISAKA Scan Setup"
     sources = {f"{folder}/{relative}": expected
                for folder, key in (("setup", "files"), ("MisakaScanTools", "scan_tools"))
                for relative, expected in manifest.get(key, {}).items()}
     with TemporaryDirectory(prefix="installer-", dir=RELEASES) as temp:
         work = Path(temp)
-        stage = work / version
+        stage = work / target_dir
         stage.mkdir()
         payload = work / "payload.zip"
         metadata = upgrade_plan(base, work, manifest)
@@ -189,14 +252,14 @@ def build(version, source):
         info = work / "SetupAssemblyInfo.cs"
         info.write_text(
             "using System.Reflection;\n"
-            '[assembly: AssemblyTitle("MISAKA Scan Setup")]\n'
+            f'[assembly: AssemblyTitle("{setup_title}")]\n'
             '[assembly: AssemblyProduct("MISAKA Scan")]\n'
             f'[assembly: AssemblyCompany("{MAINTAINER}")]\n'
-            '[assembly: AssemblyDescription("MISAKA Scan installer for Epson Perfection V550 Photo")]\n'
+            f'[assembly: AssemblyDescription("MISAKA Scan installer ({version}) for Epson Perfection V550 Photo")]\n'
             f'[assembly: AssemblyCopyright("Packaging edited 2026 by {MAINTAINER}. '
             'Original scanner components by Seiko Epson Corporation.")]\n'
-            f'[assembly: AssemblyVersion("{version}.0")]\n'
-            f'[assembly: AssemblyFileVersion("{version}.0")]\n'
+            f'[assembly: AssemblyVersion("{assembly_ver}")]\n'
+            f'[assembly: AssemblyFileVersion("{assembly_ver}")]\n'
             f'[assembly: AssemblyInformationalVersion("{version}")]\n',
             encoding="ascii",
         )
@@ -213,7 +276,12 @@ def build(version, source):
         if len(names) != len(expected) or actual != expected:
             raise ValueError("Standalone installer did not round-trip its payload.")
         (stage / "manifest.json").write_text(json.dumps({
-            "release_version": version, source_key: source, "setup_filename": exe.name,
+            "release_version": version,
+            "release_dir": target_dir,
+            "prerelease": is_prerelease,
+            "assembly_version": assembly_ver,
+            "source_commit": current_source_commit(),
+            source_key: source, "setup_filename": exe.name,
             "setup_sha256": sha256(exe.read_bytes()).hexdigest(),
             "setup_bytes": exe.stat().st_size, "payload_files": actual,
             "esui_sha256": manifest["repacked"]["EsCore.cab"]["Esui.dll"]["output_sha256"],
@@ -221,10 +289,11 @@ def build(version, source):
             "flower_art": manifest.get("flower_art", []),
             "setup_icon_sha256": sha256(ICON.read_bytes()).hexdigest(),
         }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        (stage / "README.md").write_bytes((PROJECT / "docs" / f"release-{version}.md").read_bytes())
+        (stage / "README.md").write_bytes(notes_path.read_bytes())
+        write_sha256sums(stage)
         # Publish with the release directory's ACL. Windows gives
         # TemporaryDirectory a private, owner-only ACL that a rename retains.
-        published = RELEASES / f".{version}-{uuid4().hex}"
+        published = RELEASES / f".{target_dir}-{uuid4().hex}"
         published.mkdir()
         try:
             for file in stage.iterdir():
@@ -242,5 +311,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", nargs="?", default="0.3.0")
     parser.add_argument("source", nargs="?", default="0.2.0")
+    parser.add_argument("--release-dir", default=None, help="Optional directory name under releases/ (defaults to version)")
     args = parser.parse_args()
-    build(args.version, args.source)
+    build(args.version, args.source, release_dir=args.release_dir)

@@ -4,7 +4,9 @@
 | --- | --- |
 | [`README.md`](../README.md) / [`README.en.md`](../README.en.md) | 中英文项目入口、安装说明、机型支持与构建命令。 |
 | [`.github/`](../.github/) | GitHub Issue 模板与仓库界面配置。 |
+| [0.9.0 版本说明](release-0.9.0.md) | macOS 正式构建、验收范围和 Windows 状态。 |
 | [`docs/HANDOFF.md`](HANDOFF.md) | 本机构建输入、验证证据和接手续记。 |
+| [`docs/macos/`](macos/) / [`macos/`](../macos/) | macOS Apple Silicon 隔离适配源码、架构研究、构建测试手册与交接记录。 |
 | [`docs/research/`](research/) | Epson V550 原厂组件、连接、预览和大幅采集研究。旧文档入口保留转链。 |
 | [`docs/engineering/`](engineering/) | 当前代码审计、性能与故障回放。 |
 | [`docs/epson-scan-customization.md`](epson-scan-customization.md) | 构建和修改记录。各版本的源说明沿用 `docs/release-<版本>.md`，供安装器构建读取。 |

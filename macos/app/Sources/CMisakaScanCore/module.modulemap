@@ -1,0 +1,4 @@
+module CMisakaScanCore [system] {
+    header "misaka_scan_core.h"
+    export *
+}

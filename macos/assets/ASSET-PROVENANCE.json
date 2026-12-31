@@ -1,0 +1,244 @@
+{
+  "schema": "misaka-macos-asset-provenance-v1",
+  "provenance_class": "project-self-authored-prerelease",
+  "note": "Pre-staged self-authored Retina flower motifs (from pure left-edit.png), app icon (from misaka-scan-setup-icon.png), and toolbar glyphs. Contains ZERO Epson typography, Digital ICE badges, or proprietary binaries.",
+  "excluded_proprietary": [
+    "V550_EScan_3924_AM.exe",
+    "ESICA_5.8.23.dmg",
+    "esfweb.bin",
+    "digital-ice-original-badge.bmp",
+    "00-current/*",
+    "Enhanced with Epson Easy Photo Fix text",
+    "PERV550R.ICC",
+    "PERV550F.ICC",
+    "slides/slide1.png"
+  ],
+  "flowers": [
+    {
+      "file": "Flowers/01-rose-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/01-rose/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "9cb7953835033cc8431265580e98b4132225dfb9d247f7288aa862b21543e632",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/01-rose-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/01-rose/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "9dc8517eb10299cbae20d86555e64432607fb1f0f0a26accbff2a75d7f33dee4",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/02-lily-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/02-lily/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "2ef7bb5c10d885e49f9de1c1641a3463af92e89211c760b718723a489e1e162a",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/02-lily-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/02-lily/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "87604fd1b4084f4dc1c9076ba89d43f2b8ec397534fcc252220f06f3816c6bbe",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/03-tulip-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/03-tulip/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "10a3b769eb805fe7f82f650c85a92337127f33057760c989202efe25a0b03699",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/03-tulip-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/03-tulip/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "1d69e41deea044fb9d320cc6d685f1cbaf36f7edb0334d4d625f639c30ce9cb2",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/04-sunflower-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/04-sunflower/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "8c3c9bdbae0faa975a2cf992d9f8a1e65122b35b92dcc7045fff5b106eb131ad",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/04-sunflower-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/04-sunflower/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "da4ae2410926d10429e9a58570d2358255c72a35e3772b344a2d9184fe52e6eb",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/05-hydrangea-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/05-hydrangea/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "6b23b8cb0f79396eeb94283502d01e44dcf2d37d61c45fdad03034c60b7aea42",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/05-hydrangea-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/05-hydrangea/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "b6598f0e151b7075aa2ab3a0d2bf646c1447120ab81faad9d81d9ea03050af67",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/06-orchid-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/06-orchid/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "3fea5fb5e80dbbcf4b0a9ae493cf30d528068de0392de4d3f42f87a5e16f762a",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/06-orchid-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/06-orchid/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "6bb09477259bf8d0361f50da7151d025237a9ffd0385a1b7e6bfcf78b086d2ee",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/07-lotus-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/07-lotus/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "a4796f78e32cf16e4acf809be0ba579346be9230aa917c4de9a7ba165b88472c",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/07-lotus-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/07-lotus/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "4b29f251375fb47ae28dc47d3733a11b3b7b05de1eb5bc0862e9bdc2ee6f5c9b",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/08-poppy-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/08-poppy/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "70fb2d14bc44481927616beff319bea8404d6cb7721e6c2f12499ce5c06e74ce",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/08-poppy-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/08-poppy/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "8b77dd9b04fb42c6928acec3393851a4b8d61ea31030d34e23859376e7fd397f",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/09-dahlia-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/09-dahlia/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "997ce3e6d75b0a5d98c4b4d988d78c0e67a6f6f6d2ec5c0079bfda3600ce5e7c",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/09-dahlia-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/09-dahlia/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "d47199b67ea89f0379886b3c23af840bd3bd275ff12f23bcf36128257da92b61",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/10-lily-of-the-valley-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/10-lily-of-the-valley/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "8d5690448b06393f927f6fdd197dc2b696c80149c3ec4617490502806e509e4d",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/10-lily-of-the-valley-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/10-lily-of-the-valley/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "75db8863ed659d6aa6df5aa770a2bc5b26b15227e065d2340aeac181359def51",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/11-cherry-blossom-splash-flower.png",
+      "source": "assets/branding-review/2026-11-20/11-cherry-blossom/left-edit.png",
+      "width": 320,
+      "height": 254,
+      "sha256": "31bf4ba3c0cd3c2a2a938f0c035a47a29da76a1decaa72736ea0ee1502d260bc",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Flowers/11-cherry-blossom-header-flower.png",
+      "source": "assets/branding-review/2026-11-20/11-cherry-blossom/left-edit.png",
+      "width": 144,
+      "height": 112,
+      "sha256": "b551e3398c851cd5deb25a29ba3e02eb7a2f5aa2f215fb3a0fcccbbbe32eb0d2",
+      "provenance_class": "project-self-authored-prerelease"
+    }
+  ],
+  "toolbar": [
+    {
+      "file": "Toolbar/extra-exposure.png",
+      "source": "assets/extra-exposure.png",
+      "width": 22,
+      "height": 22,
+      "sha256": "b297ed9782f1c035206d4d09da2c2e97321df7c69bfbf0136c028ea1c08540ff",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Toolbar/multi-exposure.png",
+      "source": "assets/multi-exposure.png",
+      "width": 22,
+      "height": 22,
+      "sha256": "50ac1cd4f033a6f9c51ee474b5fa19c48afab020f6f0e3497e1ae2ba05e2b03d",
+      "provenance_class": "project-self-authored-prerelease"
+    },
+    {
+      "file": "Toolbar/progressive.png",
+      "source": "assets/progressive.png",
+      "width": 22,
+      "height": 22,
+      "sha256": "4b4c643b20ca72fa585c84e741af3aced261b69caf77ef6138a83982fb3e7855",
+      "provenance_class": "project-self-authored-prerelease"
+    }
+  ],
+  "icns": {
+    "file": "AppIcon.icns",
+    "source": "assets/misaka-scan-setup-icon.png",
+    "chunk_sizes": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "bytes": 172245,
+    "sha256": "cb0ccd199ea9a5f6c19de314e885a3f036aba3319dfa1da19aee477646dbc1b2",
+    "provenance_class": "project-self-authored-prerelease"
+  },
+  "app_icon_128": {
+    "file": "AppIcon-128.png",
+    "source": "assets/misaka-scan-setup-icon.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 12095,
+    "sha256": "d754f07103bd513443204e7a8c6ec9ca701caef13276f049b77caed516a24d95",
+    "provenance_class": "project-self-authored-prerelease"
+  }
+}
